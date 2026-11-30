@@ -13,7 +13,7 @@
 {% set moods = {"enthusiastic": ("🎉", "excited"), "skeptical": ("🤨", "skeptical"),
                 "divided": ("😐", "divided"), "informative": ("💡", "informative")} %}
 {% set kinds = {"open": "Headlines", "story": "Top story", "rapid": "Quick hits", "launches": "Launches",
-                "wrap": "The week in one line", "signoff": "Sign-off"} %}
+                "toolbox": "On the radar", "wrap": "The week in one line", "signoff": "Sign-off"} %}
 {% set bc = d.broadcast %}
 {% set box_start = {} %}
 {% if bc %}{% for s in bc.segments %}{% if s.box_id >= 0 and s.box_id not in box_start %}{% set _ = box_start.update({s.box_id: s.start}) %}{% endif %}{% endfor %}{% endif %}
@@ -45,7 +45,7 @@
     <div class="now"><span class="now-kind" id="now-kind">Press play</span><span class="now-title" id="now-title">{{ d.range }} in under {{ (bc.duration / 60)|round(0, 'ceil')|int }} minutes</span></div>
     <div class="track" id="track" role="slider" aria-label="Seek" tabindex="0">
       <div class="fill" id="fill"></div>
-      {% for s in bc.segments %}{% if s.kind in ("story", "wrap", "launches") and loop.index0 > 0 %}<span class="tick" style="left: {{ (100 * s.start / bc.duration)|round(2) }}%"></span>{% endif %}{% endfor %}
+      {% for s in bc.segments %}{% if s.kind in ("story", "wrap", "launches", "toolbox") and loop.index0 > 0 %}<span class="tick" style="left: {{ (100 * s.start / bc.duration)|round(2) }}%"></span>{% endif %}{% endfor %}
     </div>
     <div class="ptime"><span id="t-cur">0:00</span><span id="t-dur">{{ bc.duration|mmss }}</span></div>
   </div>
@@ -97,7 +97,8 @@
   <ol>
   {% for s in bc.segments %}
     <li data-seg="{{ loop.index0 }}"><button class="ts" data-t="{{ s.start }}">{{ s.start|mmss }}</button>
-      <span class="tk">{{ kinds.get(s.kind, s.kind) }}</span> {{ s.text }}</li>
+      <span class="tk">{{ kinds.get(s.kind, s.kind) }}</span> {{ s.text }}
+      {% if s.get("items") %}<ul class="tr-radar">{% for t in s["items"] %}<li><b>{{ t.name }}</b> — {{ t.get("what") or "" }}{{ ". " if t.get("what") }}{{ t.summary }}{% for th in t.threads %} · <a href="{{ th.hn_url }}">{{ th.title }}</a>{% endfor %}</li>{% endfor %}</ul>{% endif %}</li>
   {% endfor %}
   </ol>
 </details>
@@ -130,6 +131,18 @@
       <div class="s-kicker">The week in one line</div>
       <p class="s-wrap">{{ s.text }}</p>
       <div class="s-by">Drawn from all {{ by_id|length }} highlights · {{ d.range }}</div>
+    {% elif s.kind == "toolbox" %}
+      <div class="s-kicker">On the radar<span class="s-sec">tech HN kept talking about</span></div>
+      {% if s.get("items") %}
+      <ol class="s-tools n{{ s["items"]|length }}">
+      {% for t in s["items"] %}<li>
+        <div class="t-head"><span class="t-name">{{ t.name }}</span><span class="t-kind">{{ "Show HN · " if t.show_hn }}{{ t.kind }}</span></div>
+        {% if t.get("what") or t.summary %}<p class="t-why">{{ t.get("what") or t.summary }}</p>{% endif %}
+        {% if t.threads %}<div class="t-links">{% for th in t.threads[:2] %}<a href="{{ th.hn_url }}" target="_blank" rel="noopener" title="{{ th.title }}">{{ th.title }}</a>{% endfor %}{% if t.n_threads > 2 %}<span class="t-more">+{{ t.n_threads - 2 }}</span>{% endif %}</div>{% endif %}
+      </li>
+      {% endfor %}
+      </ol>
+      {% else %}<h2 class="s-title">{{ s.title }}</h2><p class="s-gist">{{ s.text }}</p>{% endif %}
     {% elif s.kind == "signoff" %}
       <div class="s-kicker">HN Weekly</div>
       <h2 class="s-title">That's the week.</h2>
@@ -192,7 +205,7 @@
 </div>
 {% endif %}
 
-<footer>Generated {{ d.generated }} with {{ d.model }}{% if bc %} · voice: {{ bc.voice }}{% endif %} · top {{ d.per_day }} stories/day from the HN Algolia API.</footer>
+<footer>Generated {{ d.generated }} with {{ d.model }}{% if bc %} · voice: {{ bc.voice }}{% endif %} · top {{ d.per_day }} stories/day{% if d.show_per_day %} + {{ d.show_per_day }} Show HN/day{% endif %} from the HN Algolia API.</footer>
 </div>
 
 {% if bc %}

@@ -1,6 +1,6 @@
 # HN Weekly
 
-A Monday digest of last week's Hacker News, built from the top 20 stories of each day. It is
+A Monday digest of last week's Hacker News, built from the top 30 stories of each day plus the top 5 Show HN posts. It is
 summarized with OpenAI, grouped into topics, and shown as a page of minimal boxes with heat
 indicators and the community's take on each topic.
 
@@ -9,12 +9,12 @@ indicators and the community's take on each topic.
 ```
 GitHub Actions (Mon 02:30 UTC = 08:00 IST)
   └─ python -m hn_weekly
-       1. collect   top 20 stories/day           (HN Algolia API)
+       1. collect   top 30 stories + 5 Show HN/day (HN Algolia API)
        2. enrich    article text + top comments  (Algolia items + HN Firebase ranking)
-       3. summarize one OpenAI call per story
+       3. summarize one OpenAI call per story (gist, HN take, tech discussed)
        4. group     stories about the same event → topics
        5. compact   20 hottest topics → boxes + one-line headline
-       6. script    ~235-word anchor script (top 3, 5 quick hits, verbatim comment of the week)
+       6. script    ~235-word anchor script (top 3, 4 quick hits, on the radar: tech HN discussed + links, week in one line)
        7. audio     OpenAI TTS per segment (voice: coral) → one ~2-minute MP3 + exact segment timings
        render       site/<week>.html (player highlights the box being read) + site/index.html
   └─ commit site/*.html · publish MP3 as release digest-<week> · deploy site/ (+ last 12 weeks' audio) to Pages
@@ -46,4 +46,4 @@ $0.10 for the script and voice.
 | Preview the picked stories (no OpenAI calls) | `uv run python -m hn_weekly --dry-run` |
 
 Settings (environment variables or `.env`): `OPENAI_API_KEY`, `OPENAI_MODEL`, `OUTPUT_DIR`,
-`DATA_DIR`, `PER_DAY`, `OPENAI_TTS_MODEL`, `TTS_VOICE`, `TTS_STYLE`.
+`DATA_DIR`, `PER_DAY`, `SHOW_HN_PER_DAY`, `OPENAI_TTS_MODEL`, `TTS_VOICE`, `TTS_STYLE`.

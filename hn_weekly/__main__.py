@@ -55,8 +55,8 @@ async def gather_all(coros):
 async def stage_stories(cfg, week: str, wdir: Path) -> list[dict]:
     p = wdir / "1_stories.json"
     if not p.exists():
-        log(f"Collecting top {cfg.per_day}/day for {week} from Algolia…")
-        write_json(p, await collect_week(week, cfg.per_day))
+        log(f"Collecting top {cfg.per_day}/day + {cfg.show_per_day} Show HN/day for {week} from Algolia…")
+        write_json(p, await collect_week(week, cfg.per_day, cfg.show_per_day))
     data = read_json(p)
     return [s for day in data["days"].values() for s in day]
 
@@ -158,6 +158,7 @@ async def stage_digest(cfg, llm: Summarizer, week, stories, topics, wdir: Path) 
         "generated": f"{datetime.now():%Y-%m-%d %H:%M}",
         "model": llm.model,
         "per_day": cfg.per_day,
+        "show_per_day": cfg.show_per_day,
         "stats": {"stories": len(stories), "comments": sum(s["comments"] for s in stories)},
         "headline": headline,
         "sections": sections,

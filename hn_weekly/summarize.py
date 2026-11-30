@@ -8,6 +8,7 @@ from openai import AsyncOpenAI
 from .config import SECTIONS
 
 VIBES = ["enthusiastic", "skeptical", "divided", "informative"]
+TOOL_KINDS = ["language", "framework", "library", "tool", "platform", "technique", "ai model"]
 
 
 def _schema(name: str, props: dict) -> dict:
@@ -30,6 +31,16 @@ STORY_FORMAT = _schema("story_summary", {
     "section": {"type": "string", "enum": SECTIONS},
     "topic_hint": STR,
     "entities": {"type": "array", "items": STR},
+    "tools": {"type": "array", "items": {
+        "type": "object",
+        "properties": {
+            "name": STR,
+            "kind": {"type": "string", "enum": TOOL_KINDS},
+            "said": STR,
+        },
+        "required": ["name", "kind", "said"],
+        "additionalProperties": False,
+    }},
 })
 GROUP_FORMAT = _schema("topic_grouping", {
     "topics": {"type": "array", "items": {
@@ -55,7 +66,21 @@ Return:
 - vibe: overall tone of the discussion.
 - section: the single best-fitting section. Use "Launches & Repos" for Show HN posts, new open-source projects and product launches.
 - topic_hint: 2-5 words naming the underlying event/storyline (e.g. "Ubuntu Snap controversy"), used to group related stories.
-- entities: up to 5 key companies/products/people/projects named."""
+- entities: up to 5 key companies/products/people/projects named.
+- tools: up to 5 things an engineer could choose to adopt or avoid that the COMMENTERS actually discuss: recommend,
+  compare, warn about, report experience with, or debate. Include the story's own subject if it is one (e.g. a Show HN
+  project). Cover languages ("Zig"), frameworks ("htmx"), libraries ("SQLite"), tools ("uv", "Claude Code"),
+  platforms ("Cloudflare Workers") and engineering techniques/practices ("property-based testing", "local-first sync").
+  New things count as much as established ones.
+  NOT tools: laws, policies, regulation or enforcement (e.g. "DNS blocking orders"), companies as businesses, people,
+  news events, generic concepts ("AI", "LLMs", "open source", "the cloud").
+  AI models and chat assistants (Claude, GPT-6, Gemini, Opus, DeepSeek, ChatGPT) are kind "ai model", always.
+  Coding tools built on them (Claude Code, Codex CLI, GitHub Copilot, Cursor) are kind "tool".
+  name: the exact product, not its family or maker: "Claude Code" (the coding tool) is not "Claude" (the model);
+  "Postgres", not "PostgreSQL database"; no qualifiers like "AI" or "(assistant)".
+  kind: language, framework, library, tool, platform, technique, or ai model.
+  said: max 15 words, what people said about it in this thread: experiences, praise, complaints, comparisons.
+  Skip passing mentions. Return [] if nothing qualifies."""
 
 GROUP_PROMPT = f"""You organize one week of top Hacker News stories into a digest.
 Merge stories into one topic ONLY when they cover the SAME specific event, announcement, product, company action, or

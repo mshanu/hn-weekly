@@ -62,13 +62,28 @@ def _story_record(hit: dict) -> dict:
     }
 
 
-async def top_stories_for_day(client: httpx.AsyncClient, d: date, n: int) -> list[dict]:
+async def top_stories_for_day(client: httpx.AsyncClient, d: date, n: int, n_show: int = 0) -> list[dict]:
+    """Top n stories of the day, plus the top n_show Show HN posts that didn't make that cut."""
     start, end = day_window(d)
+    hits = await _search(client, "story", start, end, 20)
+    stories = sorted((_story_record(h) for h in hits), key=lambda s: -s["points"])[:n]
+    if n_show:
+        have = {s["id"] for s in stories}
+        shows = sorted((_story_record(h) for h in await _search(client, "show_hn", start, end, 10)),
+                       key=lambda s: -s["points"])
+        stories += [s for s in shows if s["id"] not in have][:n_show]
+    for i, s in enumerate(stories, 1):
+        s["day"] = d.isoformat()
+        s["rank_in_day"] = i
+    return stories
+
+
+async def _search(client: httpx.AsyncClient, tags: str, start: int, end: int, min_points: int) -> list[dict]:
     hits, page = [], 0
     while True:
         data = await get_json(client, f"{ALGOLIA}/search", {
-            "tags": "story",
-            "numericFilters": f"created_at_i>={start},created_at_i<{end},points>20",
+            "tags": tags,
+            "numericFilters": f"created_at_i>={start},created_at_i<{end},points>{min_points}",
             "hitsPerPage": 200,
             "page": page,
         })
@@ -76,17 +91,13 @@ async def top_stories_for_day(client: httpx.AsyncClient, d: date, n: int) -> lis
         page += 1
         if page >= data.get("nbPages", 0):
             break
-    stories = sorted((_story_record(h) for h in hits), key=lambda s: -s["points"])[:n]
-    for i, s in enumerate(stories, 1):
-        s["day"] = d.isoformat()
-        s["rank_in_day"] = i
-    return stories
+    return hits
 
 
-async def collect_week(week: str, per_day: int) -> dict:
+async def collect_week(week: str, per_day: int, show_per_day: int = 0) -> dict:
     async with httpx.AsyncClient(headers=UA) as client:
         days = week_days(week)
-        results = await asyncio.gather(*(top_stories_for_day(client, d, per_day) for d in days))
+        results = await asyncio.gather(*(top_stories_for_day(client, d, per_day, show_per_day) for d in days))
     return {"week": week, "days": {d.isoformat(): r for d, r in zip(days, results)}}
 
 

@@ -30,6 +30,7 @@ class Config:
     output_dir: Path
     data_dir: Path
     per_day: int
+    show_per_day: int
     model: str
     api_key: str | None
     tts_model: str
@@ -46,7 +47,8 @@ def load_config() -> Config:
         output_dir=output_dir,
         # Stage JSON cache. In CI this points at a temp dir and is discarded after the run.
         data_dir=Path(os.path.expanduser(os.getenv("DATA_DIR", str(output_dir / "data")))),
-        per_day=int(os.getenv("PER_DAY", "20")),
+        per_day=int(os.getenv("PER_DAY", "30")),
+        show_per_day=int(os.getenv("SHOW_HN_PER_DAY", "5")),
         model=os.getenv("OPENAI_MODEL", "gpt-4.1-mini"),
         api_key=os.getenv("OPENAI_API_KEY") or None,
         tts_model=os.getenv("OPENAI_TTS_MODEL", "gpt-4o-mini-tts"),
