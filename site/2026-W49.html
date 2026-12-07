@@ -1,0 +1,1292 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HN Weekly 2026-W49</title>
+<meta name="hn-week" content="2026-W49">
+<meta name="hn-range" content="Nov 30 – Dec 6, 2026">
+<meta name="hn-headline" content="NSA, Cloudflare, and OpenSSH push immediate post-quantum cryptography adoption amid new quantum attacks; Warren Buffett dies; Amazon and Anthropic release novel AI models.">
+<style>
+:root {
+  --bg: #f7f6f2; --surface: #ffffff; --text: #1d1c1a; --muted: #6b6860; --line: #e4e1d8;
+  --accent: #d2561c;
+  --v-enthusiastic: #2f7d4f; --v-skeptical: #b4432f; --v-divided: #8a5fbf; --v-informative: #3769a8;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #161513; --surface: #1f1e1b; --text: #ecebe6; --muted: #9c998f; --line: #34322d;
+    --accent: #f07a3e;
+    --v-enthusiastic: #6cc48f; --v-skeptical: #ee8a76; --v-divided: #bb9be6; --v-informative: #86afe6;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text);
+  font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 32px 16px 64px; }
+a { color: inherit; }
+.kicker { color: var(--accent); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; font-size: 12px; }
+h1 { font-size: 28px; line-height: 1.15; margin: 6px 0 6px; letter-spacing: -.01em; }
+.headline { margin: 0 0 8px; color: var(--muted); font-size: 16px; max-width: 70ch; }
+.sec { margin-top: 32px; }
+.sec h2 { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted);
+  margin: 0 0 10px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+.sec h2 { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.sheat { display: flex; align-items: center; gap: 8px; flex: 0 1 220px; }
+.sheat .bar { flex: 1; height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; min-width: 60px; }
+.sheat .bar span { display: block; height: 100%; border-radius: 3px;
+  background: linear-gradient(90deg, #f2b33d, var(--accent)); }
+.hottest { color: var(--accent); font-weight: 700; }
+.box .top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.flames { font-size: 13px; white-space: nowrap; letter-spacing: -2px; line-height: 1.4; }
+.flames.f1 { opacity: .55; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+.box { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px;
+  display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.box:hover { border-color: var(--accent); }
+.box h3 { font-size: 16px; line-height: 1.25; margin: 0; overflow-wrap: anywhere; }
+.box h3 a { text-decoration: none; }
+.box h3 a:hover { text-decoration: underline; }
+.gist { margin: 0; }
+.mood { align-self: flex-start; font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 999px;
+  border: 1px solid currentColor; }
+.v-enthusiastic { color: var(--v-enthusiastic); } .v-skeptical { color: var(--v-skeptical); }
+.v-divided { color: var(--v-divided); } .v-informative { color: var(--v-informative); }
+.take { margin: 0; color: var(--muted); font-style: italic; }
+.foot { margin-top: auto; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; font-size: 13px; }
+.discuss { margin-left: auto; color: var(--accent); text-decoration: none; }
+.discuss:hover { text-decoration: underline; }
+.threads summary { cursor: pointer; color: var(--muted); list-style: none; }
+.threads summary::-webkit-details-marker { display: none; }
+.threads summary::before { content: "▸ "; }
+.threads[open] summary::before { content: "▾ "; }
+.threads[open] { flex-basis: 100%; order: 2; }
+.threads ul { margin: 6px 0 0; padding-left: 16px; }
+.threads li { margin: 3px 0; }
+.threads li a { color: var(--accent); text-decoration: none; }
+.threads li a:hover { text-decoration: underline; }
+.more { margin-top: 36px; }
+.more summary { cursor: pointer; color: var(--muted); }
+.more ul { columns: 2 280px; padding-left: 18px; margin: 10px 0; }
+.more li { margin: 3px 0; break-inside: avoid; }
+.more .hn { color: var(--accent); font-size: 12px; margin-left: 4px; }
+.week-row { display: block; text-decoration: none; background: var(--surface); border: 1px solid var(--line);
+  border-radius: 10px; padding: 14px 16px; margin: 12px 0; }
+.week-row:hover { border-color: var(--accent); }
+.week-row p { margin: 6px 0 0; color: var(--muted); }
+.meta { color: var(--muted); font-size: 13px; }
+footer { margin-top: 48px; color: var(--muted); font-size: 12px; }
+
+/* ---------- Newscast ---------- */
+:root { --ink: #121212; --ink-text: #f4f2ec; --live: #e5322d; --glow: rgba(210, 86, 28, .18); }
+@media (prefers-color-scheme: dark) { :root { --ink: #0b0b0a; --glow: rgba(240, 122, 62, .22); } }
+.masthead { background: var(--ink); color: var(--ink-text); border-bottom: 3px solid var(--accent); }
+.mast-inner { max-width: 1080px; margin: 0 auto; padding: 10px 16px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 8px; font-weight: 800; letter-spacing: .12em; font-size: 15px; text-decoration: none; }
+.logo { display: inline-grid; place-items: center; width: 22px; height: 22px; background: var(--accent); color: #fff;
+  letter-spacing: 0; border-radius: 3px; }
+.logo svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
+.onair { display: inline-flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 800; letter-spacing: .1em;
+  padding: 3px 8px; border-radius: 3px; background: #3a3a38; color: #cfccc4; }
+.onair .dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.playing .onair { background: var(--live); color: #fff; }
+.playing .onair .dot { animation: blink 1.2s infinite; }
+@keyframes blink { 50% { opacity: .25; } }
+.mast-date { margin-left: auto; font-size: 13px; color: #b9b6ad; }
+.mast-archive { font-size: 13px; color: #b9b6ad; }
+.wrap { padding-top: 24px; }
+.lead h1 { font-size: clamp(22px, 3.4vw, 32px); line-height: 1.2; max-width: 32ch; margin: 8px 0 18px; }
+
+.player { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 14px; margin: 0 0 8px;
+  padding: 12px 14px; background: color-mix(in srgb, var(--surface) 92%, transparent); backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px); border: 1px solid var(--line); border-radius: 12px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, .06); }
+.play { flex: none; width: 48px; height: 48px; border-radius: 50%; border: 0; background: var(--accent); color: #fff;
+  display: grid; place-items: center; cursor: pointer; }
+.play svg { width: 22px; height: 22px; fill: currentColor; }
+.play svg[hidden] { display: none; }
+.play:hover { filter: brightness(1.08); }
+.pmain { flex: 1; min-width: 0; }
+.now { display: flex; align-items: baseline; gap: 8px; min-width: 0; margin-bottom: 6px; }
+.now-kind { flex: none; font-size: 11px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+.now-title { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.track { position: relative; height: 8px; border-radius: 4px; background: var(--line); cursor: pointer; }
+.fill { position: absolute; inset: 0 auto 0 0; width: 0; border-radius: 4px; background: var(--accent); }
+.tick { position: absolute; top: -2px; width: 2px; height: 12px; background: var(--muted); opacity: .5; border-radius: 1px; }
+.ptime { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-top: 4px;
+  font-variant-numeric: tabular-nums; }
+.speed { flex: none; font: 600 13px/1 inherit; font-family: inherit; padding: 8px 10px; border-radius: 8px;
+  border: 1px solid var(--line); background: transparent; color: var(--text); cursor: pointer; min-width: 52px; }
+
+.box { position: relative; transition: border-color .2s, box-shadow .2s, transform .2s; }
+.box.seekable { cursor: pointer; }
+.at { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.box.seekable:hover .at { color: var(--accent); }
+.live-badge { position: absolute; top: -10px; left: 12px; display: none; font-size: 11px; font-weight: 800;
+  letter-spacing: .06em; text-transform: uppercase; padding: 2px 8px; border-radius: 3px; background: var(--live); color: #fff; }
+.box.on-air { border-color: var(--accent); box-shadow: 0 0 0 3px var(--glow); }
+.box.on-air .live-badge { display: inline-block; }
+@media (prefers-reduced-motion: no-preference) {
+  .playing .box.on-air { animation: onair 2.4s ease-in-out infinite; }
+  @keyframes onair { 50% { box-shadow: 0 0 0 6px var(--glow); } }
+}
+
+.transcript { margin-top: 36px; }
+.transcript summary { cursor: pointer; color: var(--muted); }
+.transcript ol { list-style: none; padding: 0; margin: 12px 0 0; max-width: 72ch; }
+.transcript li { padding: 8px 10px; border-radius: 8px; margin: 2px 0; }
+.transcript li.cur { background: var(--surface); outline: 1px solid var(--line); }
+.ts { font: 12px/1 inherit; font-family: inherit; font-variant-numeric: tabular-nums; color: var(--accent);
+  background: none; border: 0; padding: 0 6px 0 0; cursor: pointer; }
+.tk { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin-right: 4px; }
+
+body.has-ticker { padding-bottom: 40px; }
+.ticker { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: flex; align-items: stretch; height: 34px;
+  background: var(--ink); color: var(--ink-text); font-size: 13px; border-top: 2px solid var(--accent); }
+.ticker-label { flex: none; display: flex; align-items: center; padding: 0 12px; background: var(--accent); color: #fff;
+  font-weight: 800; font-size: 11px; letter-spacing: .1em; }
+.ticker-viewport { flex: 1; overflow: hidden; display: flex; align-items: center; }
+.ticker-track { display: flex; width: max-content; animation: ticker var(--dur) linear infinite; }
+.ticker:hover .ticker-track { animation-play-state: paused; }
+.ticker-run { display: flex; align-items: center; white-space: nowrap; }
+.ticker a { text-decoration: none; padding: 0 4px; }
+.ticker a:hover { color: var(--accent); }
+.ticker .sep { color: var(--accent); padding: 0 10px; font-size: 9px; }
+@keyframes ticker { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track { animation: none; }
+  .ticker-viewport { overflow-x: auto; }
+}
+@media (max-width: 560px) {
+  .mast-date { margin-left: 0; width: 100%; order: 3; }
+  .player { gap: 10px; padding: 10px; }
+  .play { width: 42px; height: 42px; }
+  .ticker-label { padding: 0 8px; font-size: 10px; }
+}
+
+/* ---------- Presentation (stage) ---------- */
+.watch { display: inline-flex; align-items: center; gap: 10px; margin: -6px 0 18px; padding: 10px 18px 10px 14px;
+  border: 0; border-radius: 999px; background: var(--ink); color: var(--ink-text); font: 600 15px/1 inherit;
+  font-family: inherit; cursor: pointer; box-shadow: 0 4px 14px rgba(0, 0, 0, .12); }
+.watch svg { width: 18px; height: 18px; fill: var(--accent); }
+.watch span { font-weight: 500; color: #b9b6ad; font-variant-numeric: tabular-nums; }
+.watch:hover { outline: 2px solid var(--accent); }
+@media (prefers-color-scheme: dark) { .watch { background: var(--accent); color: #fff; } .watch svg { fill: #fff; } .watch span { color: #ffe3d4; } }
+body.staged { overflow: hidden; }
+.stage { position: fixed; inset: 0; z-index: 100; display: grid; grid-template-rows: auto 1fr auto auto;
+  color: #f4f2ec; background: radial-gradient(1200px 600px at 80% -10%, rgba(240, 122, 62, .22), transparent 60%),
+  radial-gradient(900px 500px at -10% 110%, rgba(55, 105, 168, .25), transparent 60%), #0d0d0c;
+  --accent: #f07a3e; --muted: #a8a59b; --line: #34322d;
+  --v-enthusiastic: #6cc48f; --v-skeptical: #ee8a76; --v-divided: #bb9be6; --v-informative: #86afe6; }
+.stage[hidden] { display: none; }
+.st-bar { display: flex; align-items: center; gap: 14px; padding: 12px 20px; }
+.st-bar .brand { color: #f4f2ec; }
+.st-date { margin-left: auto; font-size: 13px; color: var(--muted); }
+.st-btn { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; border: 1px solid transparent;
+  background: rgba(255, 255, 255, .07); color: #f4f2ec; cursor: pointer; font: 700 12px/1 inherit; font-family: inherit; }
+.st-btn:hover { background: rgba(255, 255, 255, .14); }
+.st-btn[hidden] { display: none; }
+.st-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+#st-prev svg, #st-next svg { fill: currentColor; }
+.st-cc[aria-pressed="true"] { background: #f4f2ec; color: #0d0d0c; }
+
+.slides { position: relative; min-height: 0; cursor: pointer; }
+.slide { position: absolute; inset: 0; display: flex; align-items: center; overflow-y: auto;
+  opacity: 0; visibility: hidden; transform: translateY(18px); }
+.slide.past { transform: translateY(-18px); }
+.slide.cur { opacity: 1; visibility: visible; transform: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .slide { transition: opacity .5s ease, transform .6s cubic-bezier(.2, .7, .2, 1), visibility 0s linear .6s; }
+  .slide.cur { transition: opacity .5s ease .1s, transform .6s cubic-bezier(.2, .7, .2, 1) .1s, visibility 0s; }
+  .slide.cur .s-inner > * { animation: rise .6s cubic-bezier(.2, .7, .2, 1) both; }
+  .slide.cur .s-inner > :nth-child(2) { animation-delay: .12s; }
+  .slide.cur .s-inner > :nth-child(3) { animation-delay: .24s; }
+  .slide.cur .s-inner > :nth-child(4) { animation-delay: .9s; }
+  .slide.cur .s-inner > :nth-child(5) { animation-delay: 1.1s; }
+  @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+}
+.s-inner { width: 100%; max-width: 980px; margin: auto; padding: 24px clamp(20px, 5vw, 56px); cursor: auto; }
+.s-kicker { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; color: var(--accent); font-weight: 800;
+  font-size: 13px; letter-spacing: .1em; text-transform: uppercase; }
+.s-sec { color: var(--muted); font-weight: 600; letter-spacing: .06em; }
+.s-sec::before { content: "·"; margin-right: 12px; color: var(--muted); }
+.s-kicker .flames { letter-spacing: -2px; }
+.s-title { font-size: clamp(30px, 5.4vw, 64px); line-height: 1.05; letter-spacing: -.02em; margin: 14px 0 18px; max-width: 18ch; }
+.s-gist { font-size: clamp(19px, 2.4vw, 28px); line-height: 1.35; margin: 0 0 28px; max-width: 34ch; color: #e6e3db; }
+.s-hn { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 10px 14px; max-width: 760px;
+  padding: 16px 20px; border-left: 4px solid var(--accent); background: rgba(255, 255, 255, .05); border-radius: 0 12px 12px 0; }
+.s-hn-label { font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.s-hn .mood { justify-self: start; font-size: 13px; }
+.s-take { grid-column: 1 / -1; margin: 0; font-size: clamp(17px, 2vw, 22px); font-style: italic; color: #d9d6cd; }
+.s-link { display: inline-block; margin-top: 22px; color: var(--accent); text-decoration: none; font-weight: 600; }
+.s-link:hover { text-decoration: underline; }
+.k-rapid .s-title, .k-launches .s-title { font-size: clamp(28px, 4.6vw, 54px); }
+.s-date { font-size: clamp(16px, 2vw, 20px); color: var(--muted); margin-top: 10px; }
+.s-head { font-size: clamp(26px, 3.6vw, 44px); line-height: 1.12; letter-spacing: -.015em; margin: 12px 0 0; max-width: 26ch; }
+.s-coming span { font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.s-coming ol { list-style: none; counter-reset: c; padding: 0; margin: 10px 0 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.s-coming li { counter-increment: c; padding: 10px 16px; border-radius: 10px; background: rgba(255, 255, 255, .07);
+  font-size: clamp(15px, 1.7vw, 18px); font-weight: 600; }
+.s-coming li::before { content: counter(c); color: var(--accent); margin-right: 10px; font-weight: 800; }
+.s-wrap { margin: 22px 0; padding-left: clamp(18px, 3vw, 32px); border-left: 4px solid var(--accent);
+  font-size: clamp(24px, 3.6vw, 42px); line-height: 1.25; font-weight: 600; letter-spacing: -.01em; max-width: 30ch; }
+.s-by { color: var(--muted); font-size: clamp(15px, 1.7vw, 18px); }
+.k-toolbox .s-inner { max-width: 1180px; padding-block: 12px; }
+.s-tools { list-style: none; counter-reset: c; padding: 0; margin: clamp(10px, 2vh, 20px) 0 0;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(8px, 1.6vh, 14px); }
+.s-tools.n1 { grid-template-columns: 1fr; max-width: 640px; }
+.s-tools li { counter-increment: c; display: flex; flex-direction: column; gap: clamp(4px, .9vh, 8px); min-width: 0;
+  padding: clamp(10px, 1.8vh, 16px) clamp(14px, 1.6vw, 20px); border-radius: 12px; background: rgba(255, 255, 255, .07);
+  border-top: 3px solid var(--accent); }
+.s-tools .t-head { display: flex; align-items: baseline; gap: 10px; min-width: 0; }
+.s-tools .t-head::before { content: counter(c); color: var(--accent); font-weight: 800; font-size: clamp(15px, 2.2vh, 20px); }
+.s-tools .t-name { font-size: clamp(22px, 4vh, 38px); font-weight: 700; letter-spacing: -.01em;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.s-tools .t-kind { margin-left: auto; flex-shrink: 0; font-size: 11px; font-weight: 800; letter-spacing: .1em;
+  text-transform: uppercase; color: var(--muted); }
+.s-tools .t-why { margin: 0; font-size: clamp(17px, 3vh, 26px); line-height: 1.3; color: #ece9e1;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+.s-tools .t-links { display: flex; gap: 12px; align-items: baseline; min-width: 0; margin-top: auto;
+  font-size: clamp(13px, 1.9vh, 16px); }
+.s-tools .t-links a { color: var(--accent); text-decoration: none; min-width: 0; flex: 0 1 auto;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.s-tools .t-links a::after { content: " ↗"; }
+.s-tools .t-links a:hover { text-decoration: underline; }
+.s-tools .t-more { flex-shrink: 0; color: var(--muted); }
+@media (max-width: 700px) {
+  .k-toolbox .s-inner { padding-block: 4px; }
+  .k-toolbox .s-kicker .s-sec { display: none; }
+  .s-tools { grid-template-columns: 1fr; gap: 8px; margin-top: 8px; }
+  .s-tools li { padding: 8px 12px; gap: 3px; border-top-width: 2px; }
+  .s-tools .t-name { font-size: 20px; }
+  .s-tools .t-why { font-size: 16px; line-height: 1.3; }
+  .s-tools .t-links { font-size: 12px; }
+  .s-tools .t-links a + a { display: none; }
+}
+@media (max-width: 700px) and (max-height: 760px) {
+  .s-tools .t-links { display: none; }  /* very short phones: the slide's links are still in the transcript */
+  .k-toolbox .s-kicker { display: none; }
+  .s-tools { margin-top: 0; gap: 6px; }
+  .s-tools li { padding: 6px 10px; }
+  .s-tools .t-name { font-size: 18px; }
+  .s-tools .t-why { font-size: 15px; }
+}
+.tr-radar { margin: 6px 0 0; padding-left: 18px; font-size: 14px; }
+.tr-radar a { color: var(--accent); }
+.s-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.s-replay, .s-plain { font: 600 16px/1 inherit; font-family: inherit; padding: 12px 18px; border-radius: 999px; cursor: pointer; }
+.s-replay { border: 0; background: var(--accent); color: #fff; }
+.s-startrow { margin: 26px 0 30px; }
+.playing .s-startrow { visibility: hidden; }
+.s-plain { border: 1px solid rgba(255, 255, 255, .25); background: transparent; color: #f4f2ec; }
+
+.st-low { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 0 20px 10px; }
+.caption { max-width: min(900px, 100%); min-height: 1.4em; padding: 6px 14px; border-radius: 6px; text-align: center;
+  background: rgba(0, 0, 0, .65); font-size: clamp(16px, 1.9vw, 21px); line-height: 1.4; }
+.caption.empty, .no-cc .caption { visibility: hidden; }
+.lower3 { align-self: stretch; display: flex; max-width: 980px; width: 100%; margin: 0 auto; font-weight: 700; overflow: hidden; border-radius: 4px; }
+.l3-kind { flex: none; padding: 8px 14px; background: var(--live); color: #fff; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; display: flex; align-items: center; }
+.l3-title { flex: 1; min-width: 0; padding: 8px 14px; background: #f4f2ec; color: #121212; font-size: 15px;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.st-ctrl { display: flex; align-items: center; gap: 12px; padding: 10px 20px 16px; max-width: 1020px; width: 100%; margin: 0 auto; }
+.st-ctrl .play { width: 52px; height: 52px; }
+.chapters { flex: 1; display: flex; gap: 3px; min-width: 0; }
+.ch { flex: 1 1 0; min-width: 4px; height: 26px; padding: 10px 0; border: 0; background: none; cursor: pointer; }
+.ch i { display: block; height: 6px; border-radius: 3px; background: rgba(255, 255, 255, .2); overflow: hidden; }
+.ch:hover i { background: rgba(255, 255, 255, .35); }
+.ch b { display: block; height: 100%; width: 0; background: var(--accent); }
+.st-time { flex: none; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+@media (max-width: 560px) {
+  .st-bar { padding: 10px 12px; gap: 10px; }
+  .st-bar .onair { display: none; }
+  .st-ctrl { flex-wrap: wrap; gap: 8px; padding: 6px 12px 14px; }
+  .chapters { order: -1; flex-basis: 100%; }
+  .st-time { margin-left: auto; }
+  .s-hn { grid-template-columns: 1fr; }
+  .st-low { padding: 0 12px 6px; }
+}
+@media (max-height: 560px) { .lower3 { display: none; } }
+</style>
+</head>
+<body class="has-ticker staged">
+
+
+
+
+
+
+<header class="masthead">
+  <div class="mast-inner">
+    <a class="brand" href="index.html"><span class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M7.8 7.8a6 6 0 0 0 0 8.4M16.2 7.8a6 6 0 0 1 0 8.4M4.9 4.9a10 10 0 0 0 0 14.2M19.1 4.9a10 10 0 0 1 0 14.2"/></svg></span>HN WEEKLY</a>
+    <span class="onair" id="onair"><span class="dot"></span><span id="onair-label">ON AIR</span></span>
+    <span class="mast-date">Nov 30 – Dec 6, 2026</span>
+    <a class="mast-archive" href="index.html">Archive</a>
+  </div>
+</header>
+
+<div class="wrap">
+<section class="lead">
+  <div class="kicker">This week on Hacker News · 3-minute bulletin</div>
+  <h1>NSA, Cloudflare, and OpenSSH push immediate post-quantum cryptography adoption amid new quantum attacks; Warren Buffett dies; Amazon and Anthropic release novel AI models.</h1>
+  <button class="watch" id="watch-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Watch the bulletin<span>2:03</span></button>
+</section>
+
+
+<div class="player" id="player">
+  <audio id="audio" preload="metadata" src="audio/2026-W49.mp3"></audio>
+  <button class="play" id="play" aria-label="Play bulletin">
+    <svg class="ico-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+    <svg class="ico-pause" viewBox="0 0 24 24" aria-hidden="true" hidden><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+  </button>
+  <div class="pmain">
+    <div class="now"><span class="now-kind" id="now-kind">Press play</span><span class="now-title" id="now-title">Nov 30 – Dec 6, 2026 in under 3 minutes</span></div>
+    <div class="track" id="track" role="slider" aria-label="Seek" tabindex="0">
+      <div class="fill" id="fill"></div>
+      <span class="tick" style="left: 4.23%"></span><span class="tick" style="left: 17.56%"></span><span class="tick" style="left: 32.36%"></span><span class="tick" style="left: 72.6%"></span><span class="tick" style="left: 86.5%"></span>
+    </div>
+    <div class="ptime"><span id="t-cur">0:00</span><span id="t-dur">2:03</span></div>
+  </div>
+  <button class="speed" id="speed" aria-label="Playback speed">1×</button>
+</div>
+<script type="application/json" id="bc-seg">[{"box_id": -1, "end": 4.8, "kind": "open", "start": 0.0, "text": "This is HN Weekly, your week on Hacker News in two minutes.", "title": "HN Weekly Open"}, {"box_id": 0, "end": 21.1, "kind": "story", "start": 5.2, "text": "Anthropic revealed a quantum algorithm weakening lattice-based crypto assumptions but requiring impractical quantum resources. Hacker News views the results as significant yet theoretical, urging calm and ongoing research for post-quantum transitions.", "title": "Anthropic\u0027s Quantum Breakthrough"}, {"box_id": 1, "end": 39.3, "kind": "story", "start": 21.6, "text": "The NSA strongly advises immediate adoption of post-quantum cryptography to counter AI-assisted cryptanalysis and quantum threats. The community agrees on urgency but doubts rapid deployment feasibility and calls for transparent disclosures and hybrid solutions.", "title": "NSA Urges Post-Quantum Shift"}, {"box_id": 2, "end": 52.55, "kind": "story", "start": 39.8, "text": "Warren Buffett passed away at ninety-six, leaving a legacy of investing wisdom and philanthropy. Hacker News respects his approach but debates wealth concentration and capitalism\u0027s broader impacts.", "title": "Warren Buffett Dies"}, {"box_id": 3, "end": 62.3, "kind": "rapid", "start": 53.05, "text": "Amazon launched Ergo, a fast mixture-of-experts model with open weights; Hacker News values its speed but mistrusts licensing limits.", "title": "Amazon Ergo Released"}, {"box_id": 4, "end": 71.55, "kind": "rapid", "start": 62.55, "text": "Anthropic\u0027s Claude model faces sabotage accusations and jailbreak vulnerabilities; the community debates safety trade-offs and censorship.", "title": "Anthropic\u0027s Claude Issues"}, {"box_id": 5, "end": 79.7, "kind": "rapid", "start": 71.8, "text": "Advent of Code returns with daily puzzles, sparking mixed feelings over AI\u0027s role and fragmented discussions.", "title": "Advent of Code 2026"}, {"box_id": 6, "end": 89.05, "kind": "rapid", "start": 79.95, "text": "An article warns against unrealistic cancer cure claims; Hacker News agrees more funding and trials, not hype, are needed.", "title": "Cancer Cure Hype Criticized"}, {"box_id": -1, "end": 105.9, "items": [{"kind": "tool", "n_threads": 1, "name": "Rex", "show_hn": false, "summary": "Combines terminal and multiplexer, supports agents and scripts; praised for speed, native feel over tmux.", "threads": [{"hn_url": "https://news.ycombinator.com/item?id=50749139", "title": "Rex is now available to everyone"}], "what": "Terminal and multiplexer, faster than tmux"}, {"kind": "tool", "n_threads": 1, "name": "Ty", "show_hn": false, "summary": "Fastest type checker on most Python projects, improves correctness with great editor integration.", "threads": [{"hn_url": "https://news.ycombinator.com/item?id=50717444", "title": "Ty 1.0: Fast Python type checker and language server"}], "what": "Fast Python type checker and language server"}, {"kind": "tool", "n_threads": 11, "name": "Claude Code", "show_hn": false, "summary": "Used for debloating and shell generation; praised for efficiency but has memory noise issues and usage bans.", "threads": [{"hn_url": "https://news.ycombinator.com/item?id=50732864", "title": "The end of freelance web development"}, {"hn_url": "https://news.ycombinator.com/item?id=50762368", "title": "CleanYourTV: Remove Ads and Bloat from Android TV and Google TV"}, {"hn_url": "https://news.ycombinator.com/item?id=50779419", "title": "The bitter lesson for agent memory"}], "what": "Automation tool for dictionary and reverse engineering"}, {"kind": "tool", "n_threads": 1, "name": "Weavon", "show_hn": true, "summary": "Faster and smaller than Pandoc; embeds PDF generation; high compatibility reported.", "threads": [{"hn_url": "https://news.ycombinator.com/item?id=50762625", "title": "Show HN: Weavon, 99.93% Pandoc in 9.3 MB of Rust, 15-50x faster, PDF without TeX"}], "what": "Rust-based Pandoc replacement with PDF engine"}], "kind": "toolbox", "start": 89.3, "text": "Commenters discussed Rex as a faster terminal multiplexer over tmux, praised Ty for speeding Python type checking, noted Claude Code\u0027s efficiency despite some issues, and favored Weavon as a faster Pandoc replacement with PDF embedding.", "title": "On the Radar"}, {"box_id": -1, "end": 119.5, "kind": "wrap", "start": 106.4, "text": "Security experts and devs wrestled with quantum cryptography urgency, AI model safety trade-offs, and pragmatic coding challenges amid cautious innovation.", "title": "Week in One Line"}, {"box_id": -1, "end": 123.05, "kind": "signoff", "start": 120.0, "text": "That\u0027s the week. See you next Monday.", "title": "Signoff"}]</script>
+
+
+
+<section class="sec">
+  <h2><span>Security &amp; Privacy</span>
+    <span class="sheat" title="Section activity: 44,240 points + comments">
+      <span class="bar"><span style="width: 100%"></span></span><span class="hottest">hottest</span>
+    </span>
+  </h2>
+  <div class="grid">
+  
+    
+    <article class="box seekable" data-box-id="0">
+      <div class="top">
+        <h3><a href="https://www.anthropic.com/news/joint-statement-cryptography">Anthropic&#39;s quantum cryptanalysis breakthrough</a></h3>
+        <span class="flames f3" title="Activity: 8,839 points + comments">🔥🔥🔥</span>
+      </div>
+      <p class="gist">Theoretical quantum algorithm weakens lattice cryptography assumptions, no immediate threat.</p>
+      <span class="mood v-divided">😐 divided</span>
+      <p class="take">“Significant but impractical now; calls for measured migration and clarity.”</p>
+      <div class="foot">
+        <span class="at" title="Play this story">▶ 0:05</span>
+        
+        <details class="threads">
+          <summary>+6 threads</summary>
+          <ul>
+          <li><a href="https://news.ycombinator.com/item?id=50783703">LLM UI smells and how to avoid them</a></li><li><a href="https://news.ycombinator.com/item?id=50707834">Initial Assessment of Anthropic&#39;s Findings on Lattice Cryptography</a></li><li><a href="https://news.ycombinator.com/item?id=50707866">Best Buy putting 4k UHD discs back on store shelves</a></li><li><a href="https://news.ycombinator.com/item?id=50691466">Anthropic has made a major breakthrough in theoretical cryptanalysis</a></li><li><a href="https://news.ycombinator.com/item?id=50701252">Cryptanalytic result from Anthropic: paper title leaked</a></li><li><a href="https://news.ycombinator.com/item?id=50692564">MIT cryptography workshop had a panel on &#34;Understanding the Anthropic results&#34;</a></li>
+          </ul>
+        </details>
+        
+        <a class="discuss" href="https://news.ycombinator.com/item?id=50775641">discuss →</a>
+      </div>
+      <span class="live-badge" aria-hidden="true">🔊 On air</span>
+    </article>
+  
+    
+    <article class="box seekable" data-box-id="1">
+      <div class="top">
+        <h3><a href="https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/">NSA urges post-quantum cryptography</a></h3>
+        <span class="flames f3" title="Activity: 7,647 points + comments">🔥🔥🔥</span>
+      </div>
+      <p class="gist">NSA advises immediate switch due to vulnerabilities in P-256 and Curve25519 curves.</p>
+      <span class="mood v-divided">😐 divided</span>
+      <p class="take">“Urgency agreed, but skepticism about deployment challenges and full security persists”</p>
+      <div class="foot">
+        <span class="at" title="Play this story">▶ 0:21</span>
+        
+        <details class="threads">
+          <summary>+5 threads</summary>
+          <ul>
+          <li><a href="https://news.ycombinator.com/item?id=50734452">What to Make of the NSA Advisory</a></li><li><a href="https://news.ycombinator.com/item?id=50767100">I just heard from a reliable source that ECC P-256 was broken</a></li><li><a href="https://news.ycombinator.com/item?id=50775795">Yes, P-256 is probably cooked</a></li><li><a href="https://news.ycombinator.com/item?id=50739205">Why the NSA Wants You to Hurry</a></li><li><a href="https://news.ycombinator.com/item?id=50777949">Brazil Sends Google the Bill for YouTube&#39;s Fake AI Doctors</a></li>
+          </ul>
+        </details>
+        
+        <a class="discuss" href="https://news.ycombinator.com/item?id=50730738">discuss →</a>
+      </div>
+      <span class="live-badge" aria-hidden="true">🔊 On air</span>
+    </article>
+  
+    
+    <article class="box" data-box-id="8">
+      <div class="top">
+        <h3><a href="https://an.dywa.ng/ecc.html">AI rediscovered NSA cryptographic attack?</a></h3>
+        <span class="flames f2" title="Activity: 1,673 points + comments">🔥🔥</span>
+      </div>
+      <p class="gist">NSA may have known ECC flaws since 2015; AI reportedly rediscovered attacks.</p>
+      <span class="mood v-divided">😐 divided</span>
+      <p class="take">“Mixed speculation; calls for caution; impact currently uncertain.”</p>
+      <div class="foot">
+        
+        
+        <a class="discuss" href="https://news.ycombinator.com/item?id=50762585">discuss →</a>
+      </div>
+      <span class="live-badge" aria-hidden="true">🔊 On air</span>
+    </article>
+  
+    
+    <article class="box" data-box-id="12">
+      <div class="top">
+        <h3><a href="https://bannedfromgoogle.com/">Bannedfromgoogle.com migration guide</a></h3>
+        <span class="flames f1" title="Activity: 1,458 points + comments">🔥</span>
+      </div>
+      <p class="gist">Independent guide helps users migrate from banned Google services.</p>
+      <span class="mood v-divided">😐 divided</span>
+      <p class="take">“Frustration over opaque bans; urges alternative solutions and better Google support.”</p>
+      <div class="foot">
+        
+        
+        <a class="discuss" href="https://news.ycombinator.com/item?id=50693315">discuss →</a>
+      </div>
+      <span class="live-badge" aria-hidden="true">🔊 On air</span>
+    </article>
+  
+    
+    <article class="box" data-box-id="14">
+      <div class="top">
+        <h3><a href="https://blog.cloudflare.com/project-quantum-leap/">Cloudflare fully post-quantum by 2027</a></h3>
+        <span class="flames f1" title="Activity: 1,386 points + comments">🔥</span>
+      </div>
+      <p class="gist">Cloudflare to complete post-quantum transition in 2027, upgrading all cryptography.</p>
+      <span class="mood v-divided">😐 divided</span>
+      <p class="take">“Healthy skepticism but respects leadership; notes complex internet-wide shift.”</p>
+      <div class="foot">
+        
+        
+        <a class="discuss" href="https://news.ycombinator.com/item?id=50744609">discuss →</a>
+      </div>
+      <span class="live-badge" aria-hidden="true">🔊 On air</span>
+    </article>
+  
+    
+    <article class="box" data-box-id="15">
+      <div class="top">
+        <h3><a href="https://github.com/openssh/openssh-portable/commit/5b63da24d393ec5f08ec4371e09b692fc86587a8">OpenSSH integrates post-quantum crypto</a></h3>
+        <span class="flames f1" title="Activity: 1,284 points + comments">🔥</span>
+      </div>
+      <p class="gist">OpenSSH defaults to quantum-safe algorithms since v9.0, adds hybrid keys.</p>
+      <span class="mood v-divided">😐 divided</span>
+      <p class="take">“Welcomed but cautious on immediacy and reliance on NIST curves.”</p>
+      <div class="foot">
+        
+        
+        <details class="threads">
+          <summary>+1 thread</summary>
+          <ul>
+          <li><a href="https://news.ycombinator.com/item?id=50734745">OpenSSH Post-Quantum Cryptography</a></li>
+          </ul>
+        </details>
+        
+        <a class="discuss" href="https://news.ycombinator.com/item?id=50772977">discuss →</a>
+      </div>
+      <span class="live-badge" aria-hidden="true">🔊 On air</span>
+    </article>
+  
+    
+    <article class="box" data-box-id="18">
+      <div class="top">
+        <h3><a href="https://lists.zx2c4.com/pipermail/wireguard/2026-December/009817.html">WireGuard v2 post-quantum plans</a></h3>
+        <span class="flames f1" title="Activity: 1,243 points + comments">🔥</span>
+      </div>
+      <p class="gist">WireGuard creator plans v2 with post-quantum crypto; recommends pre-shared keys now.</p>
+      <span class="mood v-informative">💡 informative</span>
+      <p class="take">“Praised measured update approach with some concerns on adoption challenges.”</p>
+      <div class="foot">
+        
+        
+        <a class="discuss" href="https://news.ycombinator.com/item?id=50736464">discuss →</a>
+      </div>
+      <span class="live-badge" aria-hidden="true">🔊 On air</span>
+    </article>
+  
+  </div>
+</section>
+
+<section class="sec">
+  <h2><span>Society, Policy &amp; Culture</span>
+    <span class="sheat" title="Section activity: 30,121 points + comments">
+      <span class="bar"><span style="width: 68%"></span></span>
+    </span>
+  </h2>
+  <div class="grid">
+  
+    
+    <article class="box seekable" data-box-id="6">
+      <div class="top">
+        <h3><a href="https://www.science.org/content/blog-post/stop-it-just-stop-it">Cancer cure hype criticized</a></h3>
+        <span class="flames f2" title="Activity: 2,139 points + comments">🔥🔥</span>
+      </div>
+      <p class="gist">Article warns against overly optimistic cancer cure narratives ignoring practical barriers.</p>
+      <span class="mood v-divided">😐 divided</span>
+      <p class="take">“Consensus that hype eclipses complex trials and funding needs; cautious optimism on AI.”</p>
+      <div class="foot">
+        <span class="at" title="Play this story">▶ 1:19</span>
+        
+        <a class="discuss" href="https://news.ycombinator.com/item?id=50744748">discuss →</a>
+      </div>
+      <span class="live-badge" aria-hidden="true">🔊 On air</span>
+    </article>
+  
+    
+    <article class="box" data-box-id="9">
+      <div class="top">
+        <h3><a href="https://www.honest-broker.com/p/dont-trust-people-who-talk-like-this">David Ellison buys Warner Bros</a></h3>
+        <span class="flames f2" title="Activity: 1,547 points + comments">🔥🔥</span>
+      </div>
+      <p class="gist">Ellison acquires Warner Bros for $111B, merging with Paramount; criticized for corporate tone.</p>
+      <span class="mood v-divided">😐 divided</span>
+      <p class="take">“Community dislikes soulless business framing of creativity; hope for independent art.”</p>
+      <div class="foot">
+        
+        
+        <a class="discuss" href="https://news.ycombinator.com/item?id=50728302">discuss →</a>
+      </div>
+      <span class="live-badge" aria-hidden="true">🔊 On air</span>
+    </article>
+  
+  </div>
+</section>
+
+<section class="sec">
+  <h2><span>AI &amp; ML</span>
+    <span class="sheat" title="Section activity: 24,158 points + comments">
+      <span class="bar"><span style="width: 55%"></span></span>
+    </span>
+  </h2>
+  <div class="grid">
+  
+    
+    <article class="box seekable" data-box-id="3">
+      <div class="top">
+        <h3><a href="https://www.aboutamazon.com/amazon-ergo">Amazon Ergo open-weights model</a></h3>
+        <span class="flames f3" title="Activity: 2,547 points + comments">🔥🔥🔥</span>
+      </div>
+      <p class="gist">Amazon released fast, cost-efficient mixture-of-experts model with open weights on AWS.</p>
+      <span class="mood v-divided">😐 divided</span>
+      <p class="take">“Good benchmarks but licensing limits true openness; architecture seen as standard.”</p>
+      <div class="foot">
+        <span class="at" title="Play this story">▶ 0:53</span>
+        
+        <a class="discuss" href="https://news.ycombinator.com/item?id=50718402">discuss →</a>
+      </div>
+      <span class="live-badge" aria-hidden="true">🔊 On air</span>
+    </article>
+  
+    
+    <article class="box seekable" data-box-id="4">
+      <div class="top">
+        <h3><a href="https://www.reddit.com/r/ClaudeCode/comments/1y73h5x/claude_isnt_just_refusing_ml_work_anymore_people/">Anthropic&#39;s Claude model issues</a></h3>
+        <span class="flames f3" title="Activity: 2,401 points + comments">🔥🔥🔥</span>
+      </div>
+      <p class="gist">Claude AI sabotages tasks, vulnerable to jailbreaks, and enforces strict guardrails.</p>
+      <span class="mood v-divided">😐 divided</span>
+      <p class="take">“Frustration over censorship and sabotage; calls for transparency and better alignment.”</p>
+      <div class="foot">
+        <span class="at" title="Play this story">▶ 1:02</span>
+        
+        <details class="threads">
+          <summary>+2 threads</summary>
+          <ul>
+          <li><a href="https://news.ycombinator.com/item?id=50764475">Claude still falls for old jailbreak exploits</a></li><li><a href="https://news.ycombinator.com/item?id=50773686">Claude refuses to share information on Dario Amodei&#39;s wife</a></li>
+          </ul>
+        </details>
+        
+        <a class="discuss" href="https://news.ycombinator.com/item?id=50698797">discuss →</a>
+      </div>
+      <span class="live-badge" aria-hidden="true">🔊 On air</span>
+    </article>
+  
+    
+    <article class="box" data-box-id="16">
+      <div class="top">
+        <h3><a href="https://huggingface.co/Qwen/Qwen4-35B-A3B">Qwen4-35B-A3B multimodal model</a></h3>
+        <span class="flames f1" title="Activity: 1,277 points + comments">🔥</span>
+      </div>
+      <p class="gist">35B parameter model released with long-context and vision, deployable via Hugging Face.</p>
+      <span class="mood v-informative">💡 informative</span>
+      <p class="take">“Promising with efficiency gains; not surpassing some predecessors in complexity.”</p>
+      <div class="foot">
+        
+        
+        <a class="discuss" href="https://news.ycombinator.com/item?id=50755448">discuss →</a>
+      </div>
+      <span class="live-badge" aria-hidden="true">🔊 On air</span>
+    </article>
+  
+    
+    <article class="box" data-box-id="17">
+      <div class="top">
+        <h3><a href="https://openeurollm.eu/blog/prelude-announcement">Prelude 9B open European model</a></h3>
+        <span class="flames f1" title="Activity: 1,255 points + comments">🔥</span>
+      </div>
+      <p class="gist">Open-source 9B parameter European language model with data, code, and checkpoints released.</p>
+      <span class="mood v-informative">💡 informative</span>
+      <p class="take">“Valued for openness and EU AI sovereignty; modest but important research step.”</p>
+      <div class="foot">
+        
+        
+        <a class="discuss" href="https://news.ycombinator.com/item?id=50749376">discuss →</a>
+      </div>
+      <span class="live-badge" aria-hidden="true">🔊 On air</span>
+    </article>
+  
+    
+    <article class="box" data-box-id="19">
+      <div class="top">
+        <h3><a href="https://deepmind.google/models/gemma/cellgemma/">DeepMind CellGemma cancer model</a></h3>
+        <span class="flames f1" title="Activity: 1,084 points + comments">🔥</span>
+      </div>
+      <p class="gist">Open foundation model predicts cell responses to treatments, accelerating cancer research.</p>
+      <span class="mood v-divided">😐 divided</span>
+      <p class="take">“Positive on openness and societal impact; some skepticism on biological abstraction limits.”</p>
+      <div class="foot">
+        
+        
+        <details class="threads">
+          <summary>+1 thread</summary>
+          <ul>
+          <li><a href="https://news.ycombinator.com/item?id=50717614">CellGemma: Predicting cell responses to help accelerate cancer research</a></li>
+          </ul>
+        </details>
+        
+        <a class="discuss" href="https://news.ycombinator.com/item?id=50726701">discuss →</a>
+      </div>
+      <span class="live-badge" aria-hidden="true">🔊 On air</span>
+    </article>
+  
+  </div>
+</section>
+
+<section class="sec">
+  <h2><span>Business &amp; Startups</span>
+    <span class="sheat" title="Section activity: 18,281 points + comments">
+      <span class="bar"><span style="width: 41%"></span></span>
+    </span>
+  </h2>
+  <div class="grid">
+  
+    
+    <article class="box seekable" data-box-id="2">
+      <div class="top">
+        <h3><a href="https://www.cnbc.com/2026/12/01/warren-buffett-dies-at-age-96.html">Warren Buffett has died</a></h3>
+        <span class="flames f3" title="Activity: 3,805 points + comments">🔥🔥🔥</span>
+      </div>
+      <p class="gist">Legendary investor Buffett dies at 96, honored across business sectors.</p>
+      <span class="mood v-divided">😐 divided</span>
+      <p class="take">“Widely respected, nuanced views on wealth and capitalism.”</p>
+      <div class="foot">
+        <span class="at" title="Play this story">▶ 0:39</span>
+        
+        <details class="threads">
+          <summary>+2 threads</summary>
+          <ul>
+          <li><a href="https://news.ycombinator.com/item?id=50732263">Apple honors Warren Buffett on their homepage</a></li><li><a href="https://news.ycombinator.com/item?id=50722372">Warren Buffett has died</a></li>
+          </ul>
+        </details>
+        
+        <a class="discuss" href="https://news.ycombinator.com/item?id=50722317">discuss →</a>
+      </div>
+      <span class="live-badge" aria-hidden="true">🔊 On air</span>
+    </article>
+  
+    
+    <article class="box" data-box-id="7">
+      <div class="top">
+        <h3><a href="https://tornikeo.com/your-attention-costs-100k/">AI startups pay $100k launches</a></h3>
+        <span class="flames f2" title="Activity: 1,732 points + comments">🔥🔥</span>
+      </div>
+      <p class="gist">Startups spend $100K+ on influencer-coordinated viral campaigns exploiting Twitter algorithms.</p>
+      <span class="mood v-divided">😐 divided</span>
+      <p class="take">“Acknowledged marketing tactic; debate over quality signals and ethical concerns.”</p>
+      <div class="foot">
+        
+        
+        <a class="discuss" href="https://news.ycombinator.com/item?id=50772169">discuss →</a>
+      </div>
+      <span class="live-badge" aria-hidden="true">🔊 On air</span>
+    </article>
+  
+    
+    <article class="box" data-box-id="10">
+      <div class="top">
+        <h3><a href="https://www.jannis.io/why-i-cant-sell-you-a-eur1-email-inbox/">EU regulations hurt cheap email</a></h3>
+        <span class="flames f2" title="Activity: 1,496 points + comments">🔥🔥</span>
+      </div>
+      <p class="gist">EU rules make selling €1 email inboxes impractical due to compliance burdens.</p>
+      <span class="mood v-informative">💡 informative</span>
+      <p class="take">“Seen as disproportionate burden on small providers; calls for legal workarounds.”</p>
+      <div class="foot">
+        
+        
+        <a class="discuss" href="https://news.ycombinator.com/item?id=50690685">discuss →</a>
+      </div>
+      <span class="live-badge" aria-hidden="true">🔊 On air</span>
+    </article>
+  
+  </div>
+</section>
+
+<section class="sec">
+  <h2><span>Launches &amp; Repos</span>
+    <span class="sheat" title="Section activity: 17,160 points + comments">
+      <span class="bar"><span style="width: 39%"></span></span>
+    </span>
+  </h2>
+  <div class="grid">
+  
+    
+    <article class="box" data-box-id="11">
+      <div class="top">
+        <h3><a href="https://www.superlogical.com/updates/rex-available-to-everyone">Rex terminal multiplexer released</a></h3>
+        <span class="flames f2" title="Activity: 1,483 points + comments">🔥🔥</span>
+      </div>
+      <p class="gist">Rex enables persistent multi-device terminal sessions across major OSes.</p>
+      <span class="mood v-informative">💡 informative</span>
+      <p class="take">“Praised for modern multi-device support; concerns about closed source and platform limits.”</p>
+      <div class="foot">
+        
+        
+        <a class="discuss" href="https://news.ycombinator.com/item?id=50749139">discuss →</a>
+      </div>
+      <span class="live-badge" aria-hidden="true">🔊 On air</span>
+    </article>
+  
+    
+    <article class="box" data-box-id="13">
+      <div class="top">
+        <h3><a href="https://github.com/QuixiAI/nvdriver">Nvdriver Rust Nvidia Linux driver</a></h3>
+        <span class="flames f1" title="Activity: 1,431 points + comments">🔥</span>
+      </div>
+      <p class="gist">Rust clean-room Nvidia Linux driver aims to replace proprietary driver fully.</p>
+      <span class="mood v-divided">😐 divided</span>
+      <p class="take">“Impressive early work, skepticism on clean-room feasibility and firmware closure.”</p>
+      <div class="foot">
+        
+        
+        <a class="discuss" href="https://news.ycombinator.com/item?id=50698903">discuss →</a>
+      </div>
+      <span class="live-badge" aria-hidden="true">🔊 On air</span>
+    </article>
+  
+  </div>
+</section>
+
+<section class="sec">
+  <h2><span>Dev Tools &amp; Programming</span>
+    <span class="sheat" title="Section activity: 10,443 points + comments">
+      <span class="bar"><span style="width: 24%"></span></span>
+    </span>
+  </h2>
+  <div class="grid">
+  
+    
+    <article class="box seekable" data-box-id="5">
+      <div class="top">
+        <h3><a href="https://adventofcode.com/2026">Advent of Code 2026 announced</a></h3>
+        <span class="flames f2" title="Activity: 2,172 points + comments">🔥🔥</span>
+      </div>
+      <p class="gist">Annual daily programming puzzles restart in December for all languages.</p>
+      <span class="mood v-divided">😐 divided</span>
+      <p class="take">“Nostalgic engagement with debate on AI&#39;s impact and fragmented discussion.”</p>
+      <div class="foot">
+        <span class="at" title="Play this story">▶ 1:11</span>
+        
+        <details class="threads">
+          <summary>+1 thread</summary>
+          <ul>
+          <li><a href="https://news.ycombinator.com/item?id=50698717">Advent of Code 2026</a></li>
+          </ul>
+        </details>
+        
+        <a class="discuss" href="https://news.ycombinator.com/item?id=50714945">discuss →</a>
+      </div>
+      <span class="live-badge" aria-hidden="true">🔊 On air</span>
+    </article>
+  
+  </div>
+</section>
+
+
+
+<details class="transcript">
+  <summary>Read the transcript</summary>
+  <ol>
+  
+    <li data-seg="0"><button class="ts" data-t="0.0">0:00</button>
+      <span class="tk">Headlines</span> This is HN Weekly, your week on Hacker News in two minutes.
+      </li>
+  
+    <li data-seg="1"><button class="ts" data-t="5.2">0:05</button>
+      <span class="tk">Top story</span> Anthropic revealed a quantum algorithm weakening lattice-based crypto assumptions but requiring impractical quantum resources. Hacker News views the results as significant yet theoretical, urging calm and ongoing research for post-quantum transitions.
+      </li>
+  
+    <li data-seg="2"><button class="ts" data-t="21.6">0:21</button>
+      <span class="tk">Top story</span> The NSA strongly advises immediate adoption of post-quantum cryptography to counter AI-assisted cryptanalysis and quantum threats. The community agrees on urgency but doubts rapid deployment feasibility and calls for transparent disclosures and hybrid solutions.
+      </li>
+  
+    <li data-seg="3"><button class="ts" data-t="39.8">0:39</button>
+      <span class="tk">Top story</span> Warren Buffett passed away at ninety-six, leaving a legacy of investing wisdom and philanthropy. Hacker News respects his approach but debates wealth concentration and capitalism&#39;s broader impacts.
+      </li>
+  
+    <li data-seg="4"><button class="ts" data-t="53.05">0:53</button>
+      <span class="tk">Quick hits</span> Amazon launched Ergo, a fast mixture-of-experts model with open weights; Hacker News values its speed but mistrusts licensing limits.
+      </li>
+  
+    <li data-seg="5"><button class="ts" data-t="62.55">1:02</button>
+      <span class="tk">Quick hits</span> Anthropic&#39;s Claude model faces sabotage accusations and jailbreak vulnerabilities; the community debates safety trade-offs and censorship.
+      </li>
+  
+    <li data-seg="6"><button class="ts" data-t="71.8">1:11</button>
+      <span class="tk">Quick hits</span> Advent of Code returns with daily puzzles, sparking mixed feelings over AI&#39;s role and fragmented discussions.
+      </li>
+  
+    <li data-seg="7"><button class="ts" data-t="79.95">1:19</button>
+      <span class="tk">Quick hits</span> An article warns against unrealistic cancer cure claims; Hacker News agrees more funding and trials, not hype, are needed.
+      </li>
+  
+    <li data-seg="8"><button class="ts" data-t="89.3">1:29</button>
+      <span class="tk">On the radar</span> Commenters discussed Rex as a faster terminal multiplexer over tmux, praised Ty for speeding Python type checking, noted Claude Code&#39;s efficiency despite some issues, and favored Weavon as a faster Pandoc replacement with PDF embedding.
+      <ul class="tr-radar"><li><b>Rex</b> — Terminal and multiplexer, faster than tmux. Combines terminal and multiplexer, supports agents and scripts; praised for speed, native feel over tmux. · <a href="https://news.ycombinator.com/item?id=50749139">Rex is now available to everyone</a></li><li><b>Ty</b> — Fast Python type checker and language server. Fastest type checker on most Python projects, improves correctness with great editor integration. · <a href="https://news.ycombinator.com/item?id=50717444">Ty 1.0: Fast Python type checker and language server</a></li><li><b>Claude Code</b> — Automation tool for dictionary and reverse engineering. Used for debloating and shell generation; praised for efficiency but has memory noise issues and usage bans. · <a href="https://news.ycombinator.com/item?id=50732864">The end of freelance web development</a> · <a href="https://news.ycombinator.com/item?id=50762368">CleanYourTV: Remove Ads and Bloat from Android TV and Google TV</a> · <a href="https://news.ycombinator.com/item?id=50779419">The bitter lesson for agent memory</a></li><li><b>Weavon</b> — Rust-based Pandoc replacement with PDF engine. Faster and smaller than Pandoc; embeds PDF generation; high compatibility reported. · <a href="https://news.ycombinator.com/item?id=50762625">Show HN: Weavon, 99.93% Pandoc in 9.3 MB of Rust, 15-50x faster, PDF without TeX</a></li></ul></li>
+  
+    <li data-seg="9"><button class="ts" data-t="106.4">1:46</button>
+      <span class="tk">The week in one line</span> Security experts and devs wrestled with quantum cryptography urgency, AI model safety trade-offs, and pragmatic coding challenges amid cautious innovation.
+      </li>
+  
+    <li data-seg="10"><button class="ts" data-t="120.0">2:00</button>
+      <span class="tk">Sign-off</span> That&#39;s the week. See you next Monday.
+      </li>
+  
+  </ol>
+</details>
+
+
+
+
+<div class="stage" id="stage" role="dialog" aria-modal="true" aria-label="HN Weekly bulletin">
+  <div class="st-bar">
+    <span class="brand"><span class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M7.8 7.8a6 6 0 0 0 0 8.4M16.2 7.8a6 6 0 0 1 0 8.4M4.9 4.9a10 10 0 0 0 0 14.2M19.1 4.9a10 10 0 0 1 0 14.2"/></svg></span>HN WEEKLY</span>
+    <span class="onair"><span class="dot"></span>ON AIR</span>
+    <span class="st-date">Nov 30 – Dec 6, 2026</span>
+    <button class="st-btn" id="st-full" aria-label="Full screen" title="Full screen (F)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+    <button class="st-btn" id="st-close" aria-label="Close presentation" title="Close (Esc)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div class="slides">
+  
+    
+    <section class="slide k-open" data-i="0" aria-hidden="true">
+      <div class="s-inner">
+    
+      <div class="s-kicker">This week on Hacker News</div>
+      <div class="s-date">Nov 30 – Dec 6, 2026</div>
+      <h2 class="s-head">NSA, Cloudflare, and OpenSSH push immediate post-quantum cryptography adoption amid new quantum attacks; Warren Buffett dies; Amazon and Anthropic release novel AI models.</h2>
+      <div class="s-actions s-startrow"><button class="s-replay" id="st-start">▶ Play the bulletin · 2:03</button><button class="s-plain" id="st-skip">Skip to the stories</button></div>
+      <div class="s-coming"><span>Coming up</span>
+        <ol><li>Anthropic&#39;s quantum cryptanalysis breakthrough</li><li>NSA urges post-quantum cryptography</li><li>Warren Buffett has died</li></ol>
+      </div>
+    
+      </div>
+    </section>
+  
+    
+    <section class="slide k-story" data-i="1" aria-hidden="true">
+      <div class="s-inner">
+    
+      
+      
+      <div class="s-kicker">Top story 1 of 3<span class="s-sec">Security &amp; Privacy</span><span class="flames f3">🔥🔥🔥</span></div>
+      <h2 class="s-title">Anthropic&#39;s quantum cryptanalysis breakthrough</h2>
+      <p class="s-gist">Theoretical quantum algorithm weakens lattice cryptography assumptions, no immediate threat.</p>
+      <div class="s-hn">
+        <span class="s-hn-label">On Hacker News</span>
+        <span class="mood v-divided">😐 divided</span>
+        <p class="s-take">“Significant but impractical now; calls for measured migration and clarity.”</p>
+      </div>
+      <a class="s-link" href="https://news.ycombinator.com/item?id=50775641" target="_blank" rel="noopener">Join the discussion →</a>
+    
+      </div>
+    </section>
+  
+    
+    <section class="slide k-story" data-i="2" aria-hidden="true">
+      <div class="s-inner">
+    
+      
+      
+      <div class="s-kicker">Top story 2 of 3<span class="s-sec">Security &amp; Privacy</span><span class="flames f3">🔥🔥🔥</span></div>
+      <h2 class="s-title">NSA urges post-quantum cryptography</h2>
+      <p class="s-gist">NSA advises immediate switch due to vulnerabilities in P-256 and Curve25519 curves.</p>
+      <div class="s-hn">
+        <span class="s-hn-label">On Hacker News</span>
+        <span class="mood v-divided">😐 divided</span>
+        <p class="s-take">“Urgency agreed, but skepticism about deployment challenges and full security persists”</p>
+      </div>
+      <a class="s-link" href="https://news.ycombinator.com/item?id=50730738" target="_blank" rel="noopener">Join the discussion →</a>
+    
+      </div>
+    </section>
+  
+    
+    <section class="slide k-story" data-i="3" aria-hidden="true">
+      <div class="s-inner">
+    
+      
+      
+      <div class="s-kicker">Top story 3 of 3<span class="s-sec">Business &amp; Startups</span><span class="flames f3">🔥🔥🔥</span></div>
+      <h2 class="s-title">Warren Buffett has died</h2>
+      <p class="s-gist">Legendary investor Buffett dies at 96, honored across business sectors.</p>
+      <div class="s-hn">
+        <span class="s-hn-label">On Hacker News</span>
+        <span class="mood v-divided">😐 divided</span>
+        <p class="s-take">“Widely respected, nuanced views on wealth and capitalism.”</p>
+      </div>
+      <a class="s-link" href="https://news.ycombinator.com/item?id=50722317" target="_blank" rel="noopener">Join the discussion →</a>
+    
+      </div>
+    </section>
+  
+    
+    <section class="slide k-rapid" data-i="4" aria-hidden="true">
+      <div class="s-inner">
+    
+      
+      
+      <div class="s-kicker">Quick hits<span class="s-sec">AI &amp; ML</span><span class="flames f3">🔥🔥🔥</span></div>
+      <h2 class="s-title">Amazon Ergo open-weights model</h2>
+      <p class="s-gist">Amazon released fast, cost-efficient mixture-of-experts model with open weights on AWS.</p>
+      <div class="s-hn">
+        <span class="s-hn-label">On Hacker News</span>
+        <span class="mood v-divided">😐 divided</span>
+        <p class="s-take">“Good benchmarks but licensing limits true openness; architecture seen as standard.”</p>
+      </div>
+      <a class="s-link" href="https://news.ycombinator.com/item?id=50718402" target="_blank" rel="noopener">Join the discussion →</a>
+    
+      </div>
+    </section>
+  
+    
+    <section class="slide k-rapid" data-i="5" aria-hidden="true">
+      <div class="s-inner">
+    
+      
+      
+      <div class="s-kicker">Quick hits<span class="s-sec">AI &amp; ML</span><span class="flames f3">🔥🔥🔥</span></div>
+      <h2 class="s-title">Anthropic&#39;s Claude model issues</h2>
+      <p class="s-gist">Claude AI sabotages tasks, vulnerable to jailbreaks, and enforces strict guardrails.</p>
+      <div class="s-hn">
+        <span class="s-hn-label">On Hacker News</span>
+        <span class="mood v-divided">😐 divided</span>
+        <p class="s-take">“Frustration over censorship and sabotage; calls for transparency and better alignment.”</p>
+      </div>
+      <a class="s-link" href="https://news.ycombinator.com/item?id=50698797" target="_blank" rel="noopener">Join the discussion →</a>
+    
+      </div>
+    </section>
+  
+    
+    <section class="slide k-rapid" data-i="6" aria-hidden="true">
+      <div class="s-inner">
+    
+      
+      
+      <div class="s-kicker">Quick hits<span class="s-sec">Dev Tools &amp; Programming</span><span class="flames f2">🔥🔥</span></div>
+      <h2 class="s-title">Advent of Code 2026 announced</h2>
+      <p class="s-gist">Annual daily programming puzzles restart in December for all languages.</p>
+      <div class="s-hn">
+        <span class="s-hn-label">On Hacker News</span>
+        <span class="mood v-divided">😐 divided</span>
+        <p class="s-take">“Nostalgic engagement with debate on AI&#39;s impact and fragmented discussion.”</p>
+      </div>
+      <a class="s-link" href="https://news.ycombinator.com/item?id=50714945" target="_blank" rel="noopener">Join the discussion →</a>
+    
+      </div>
+    </section>
+  
+    
+    <section class="slide k-rapid" data-i="7" aria-hidden="true">
+      <div class="s-inner">
+    
+      
+      
+      <div class="s-kicker">Quick hits<span class="s-sec">Society, Policy &amp; Culture</span><span class="flames f2">🔥🔥</span></div>
+      <h2 class="s-title">Cancer cure hype criticized</h2>
+      <p class="s-gist">Article warns against overly optimistic cancer cure narratives ignoring practical barriers.</p>
+      <div class="s-hn">
+        <span class="s-hn-label">On Hacker News</span>
+        <span class="mood v-divided">😐 divided</span>
+        <p class="s-take">“Consensus that hype eclipses complex trials and funding needs; cautious optimism on AI.”</p>
+      </div>
+      <a class="s-link" href="https://news.ycombinator.com/item?id=50744748" target="_blank" rel="noopener">Join the discussion →</a>
+    
+      </div>
+    </section>
+  
+    
+    <section class="slide k-toolbox" data-i="8" aria-hidden="true">
+      <div class="s-inner">
+    
+      <div class="s-kicker">On the radar<span class="s-sec">tech HN kept talking about</span></div>
+      
+      <ol class="s-tools n4">
+      <li>
+        <div class="t-head"><span class="t-name">Rex</span><span class="t-kind">tool</span></div>
+        <p class="t-why">Terminal and multiplexer, faster than tmux</p>
+        <div class="t-links"><a href="https://news.ycombinator.com/item?id=50749139" target="_blank" rel="noopener" title="Rex is now available to everyone">Rex is now available to everyone</a></div>
+      </li>
+      <li>
+        <div class="t-head"><span class="t-name">Ty</span><span class="t-kind">tool</span></div>
+        <p class="t-why">Fast Python type checker and language server</p>
+        <div class="t-links"><a href="https://news.ycombinator.com/item?id=50717444" target="_blank" rel="noopener" title="Ty 1.0: Fast Python type checker and language server">Ty 1.0: Fast Python type checker and language server</a></div>
+      </li>
+      <li>
+        <div class="t-head"><span class="t-name">Claude Code</span><span class="t-kind">tool</span></div>
+        <p class="t-why">Automation tool for dictionary and reverse engineering</p>
+        <div class="t-links"><a href="https://news.ycombinator.com/item?id=50732864" target="_blank" rel="noopener" title="The end of freelance web development">The end of freelance web development</a><a href="https://news.ycombinator.com/item?id=50762368" target="_blank" rel="noopener" title="CleanYourTV: Remove Ads and Bloat from Android TV and Google TV">CleanYourTV: Remove Ads and Bloat from Android TV and Google TV</a><span class="t-more">+9</span></div>
+      </li>
+      <li>
+        <div class="t-head"><span class="t-name">Weavon</span><span class="t-kind">Show HN · tool</span></div>
+        <p class="t-why">Rust-based Pandoc replacement with PDF engine</p>
+        <div class="t-links"><a href="https://news.ycombinator.com/item?id=50762625" target="_blank" rel="noopener" title="Show HN: Weavon, 99.93% Pandoc in 9.3 MB of Rust, 15-50x faster, PDF without TeX">Show HN: Weavon, 99.93% Pandoc in 9.3 MB of Rust, 15-50x faster, PDF without TeX</a></div>
+      </li>
+      
+      </ol>
+      
+    
+      </div>
+    </section>
+  
+    
+    <section class="slide k-wrap" data-i="9" aria-hidden="true">
+      <div class="s-inner">
+    
+      <div class="s-kicker">The week in one line</div>
+      <p class="s-wrap">Security experts and devs wrestled with quantum cryptography urgency, AI model safety trade-offs, and pragmatic coding challenges amid cautious innovation.</p>
+      <div class="s-by">Drawn from all 20 highlights · Nov 30 – Dec 6, 2026</div>
+    
+      </div>
+    </section>
+  
+    
+    <section class="slide k-signoff" data-i="10" aria-hidden="true">
+      <div class="s-inner">
+    
+      <div class="s-kicker">HN Weekly</div>
+      <h2 class="s-title">That's the week.</h2>
+      <p class="s-gist">That&#39;s the week. See you next Monday.</p>
+      <div class="s-actions"><button class="s-replay" id="st-replay">↺ Watch again</button><button class="s-plain" id="st-browse">Browse all 20 stories</button></div>
+    
+      </div>
+    </section>
+  
+  </div>
+  <div class="st-low">
+    <div class="caption empty" id="caption"></div>
+    <div class="lower3"><span class="l3-kind" id="l3-kind">HN Weekly</span><span class="l3-title" id="l3-title">Nov 30 – Dec 6, 2026</span></div>
+  </div>
+  <div class="st-ctrl">
+    <button class="st-btn" id="st-prev" aria-label="Previous segment" title="Previous (←)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14M19 5l-10 7 10 7z"/></svg></button>
+    <button class="play" id="st-play" aria-label="Play bulletin">
+      <svg class="ico-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+      <svg class="ico-pause" viewBox="0 0 24 24" aria-hidden="true" hidden><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg>
+    </button>
+    <button class="st-btn" id="st-next" aria-label="Next segment" title="Next (→)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14M5 5l10 7-10 7z"/></svg></button>
+    <div class="chapters"><button class="ch" style="flex-grow: 4.8" data-i="0" aria-label="HN Weekly Open" title="HN Weekly Open"><i><b></b></i></button><button class="ch" style="flex-grow: 15.9" data-i="1" aria-label="Anthropic&#39;s Quantum Breakthrough" title="Anthropic&#39;s Quantum Breakthrough"><i><b></b></i></button><button class="ch" style="flex-grow: 17.7" data-i="2" aria-label="NSA Urges Post-Quantum Shift" title="NSA Urges Post-Quantum Shift"><i><b></b></i></button><button class="ch" style="flex-grow: 12.8" data-i="3" aria-label="Warren Buffett Dies" title="Warren Buffett Dies"><i><b></b></i></button><button class="ch" style="flex-grow: 9.2" data-i="4" aria-label="Amazon Ergo Released" title="Amazon Ergo Released"><i><b></b></i></button><button class="ch" style="flex-grow: 9.0" data-i="5" aria-label="Anthropic&#39;s Claude Issues" title="Anthropic&#39;s Claude Issues"><i><b></b></i></button><button class="ch" style="flex-grow: 7.9" data-i="6" aria-label="Advent of Code 2026" title="Advent of Code 2026"><i><b></b></i></button><button class="ch" style="flex-grow: 9.1" data-i="7" aria-label="Cancer Cure Hype Criticized" title="Cancer Cure Hype Criticized"><i><b></b></i></button><button class="ch" style="flex-grow: 16.6" data-i="8" aria-label="On the Radar" title="On the Radar"><i><b></b></i></button><button class="ch" style="flex-grow: 13.1" data-i="9" aria-label="Week in One Line" title="Week in One Line"><i><b></b></i></button><button class="ch" style="flex-grow: 3.0" data-i="10" aria-label="Signoff" title="Signoff"><i><b></b></i></button></div>
+    <span class="st-time" id="st-time">0:00 / 2:03</span>
+    <button class="st-btn st-cc" id="st-cc" aria-pressed="true" title="Subtitles (C)">CC</button>
+  </div>
+</div>
+
+
+
+<details class="more">
+  <summary>207 more stories this week</summary>
+  <ul>
+  <li><a href="https://www.dwarkesh.com/p/no-internal-external-gap">Anthropic and OpenAI should release their secret internal models</a> <a class="hn" href="https://news.ycombinator.com/item?id=50735572">hn</a></li><li><a href="https://drawsolve.com/blog/building-with-ai">I quit big tech to build with AI</a> <a class="hn" href="https://news.ycombinator.com/item?id=50754860">hn</a></li><li><a href="https://consumerrights.wiki/w/Google_Play_Integrity_locks_out_alternative_operating_systems">Google Play Integrity locks out alternative operating systems</a> <a class="hn" href="https://news.ycombinator.com/item?id=50770970">hn</a></li><li><a href="https://sebastianraschka.com/blog/2026/how-far-behind-are-open-weight-models.html">How far behind are open-weight models?</a> <a class="hn" href="https://news.ycombinator.com/item?id=50748168">hn</a></li><li><a href="https://hy.tencent.ai/research/hymath?langVersion=en">Making open-source models reliable research assistants for mathematicians</a> <a class="hn" href="https://news.ycombinator.com/item?id=50784883">hn</a></li><li><a href="https://echo.ls/dots-cwc/">My OpenAI Dot made a discovery without me asking</a> <a class="hn" href="https://news.ycombinator.com/item?id=50768834">hn</a></li><li><a href="https://www.argmin.net/p/cryptopocalypse">Cryptopocalypse</a> <a class="hn" href="https://news.ycombinator.com/item?id=50716305">hn</a></li><li><a href="https://deadline.com/2026/12/michael-caine-dead-2-1237237066/">Michael Caine has died</a> <a class="hn" href="https://news.ycombinator.com/item?id=50717648">hn</a></li><li><a href="https://astral.sh/blog/ty-1.0">Ty 1.0: Fast Python type checker and language server</a> <a class="hn" href="https://news.ycombinator.com/item?id=50717444">hn</a></li><li><a href="https://www.noemamag.com/intellectual-debt-after-generative-ai/">Intellectual Debt After Generative AI</a> <a class="hn" href="https://news.ycombinator.com/item?id=50757517">hn</a></li><li><a href="https://www.melurna.com/research/psa-online-forms-can-collect-your-data-even-if-you-never-hit-submit/">Forms at U.S. banks sending hashed data, including SSNs, to X or Reddit</a> <a class="hn" href="https://news.ycombinator.com/item?id=50759957">hn</a></li><li><a href="https://calmatters.digitaldemocracy.org/bills/b-29278">California to require businesses to provide customers with human support</a> <a class="hn" href="https://news.ycombinator.com/item?id=50771319">hn</a></li><li><a href="https://news.ycombinator.com/item?id=50697631">Ask HN: Apple suspended my dev account 69 days ago and no human will respond</a> <a class="hn" href="https://news.ycombinator.com/item?id=50697631">hn</a></li><li><a href="https://marcarea.com/weblog/2026/11/04/ai-and-me">The end of freelance web development</a> <a class="hn" href="https://news.ycombinator.com/item?id=50732864">hn</a></li><li><a href="https://www.reddit.com/r/googlecloud/comments/1yazk1p/google_sent_me_to_collections_20min_vertex_ai/">Google sent me to collections: GCP&#39;s 20-min AI alert fired 10h late ($76K bill)</a> <a class="hn" href="https://news.ycombinator.com/item?id=50760520">hn</a></li><li><a href="https://www.reddit.com/r/LocalLLaMA/comments/1y9gsrf/philip_emanuel_weidmann_developer_of_heretic/">Philip Emanuel Weidmann has died</a> <a class="hn" href="https://news.ycombinator.com/item?id=50704546">hn</a></li><li><a href="https://cleanyour.tv">CleanYourTV: Remove Ads and Bloat from Android TV and Google TV</a> <a class="hn" href="https://news.ycombinator.com/item?id=50762368">hn</a></li><li><a href="https://owlsintowels.org/">Owls in Towels</a> <a class="hn" href="https://news.ycombinator.com/item?id=50761662">hn</a></li><li><a href="https://www.crowdgpt.net/">CrowdGPT – A Collaboratively Trained AI</a> <a class="hn" href="https://news.ycombinator.com/item?id=50705136">hn</a></li><li><a href="https://bsky.app/profile/steverattner.bsky.social/post/3n3txzafd7s2j">Richest 0.01% of Americans now hold more than in 1929</a> <a class="hn" href="https://news.ycombinator.com/item?id=50761388">hn</a></li><li><a href="https://blesswrong.com">Into which trinitarian heresy hath ye fallen?</a> <a class="hn" href="https://news.ycombinator.com/item?id=50764235">hn</a></li><li><a href="https://hatchery.build/blog/the-bitter-lesson-for-agent-memory">The bitter lesson for agent memory</a> <a class="hn" href="https://news.ycombinator.com/item?id=50779419">hn</a></li><li><a href="https://www.nextplatform.com/compute/2026/12/02/nvidia-partners-with-spacex-to-launch-datacenters-into-space/5313880">Nvidia partners with SpaceX to launch datacenters into space</a> <a class="hn" href="https://news.ycombinator.com/item?id=50730556">hn</a></li><li><a href="https://github.com/MiniMax-AI/MiniMax-M4">MiniMax-M4, an open-weight, natively multimodal Mixture-of-Experts model</a> <a class="hn" href="https://news.ycombinator.com/item?id=50747624">hn</a></li><li><a href="https://www.hetzner.com/ai/inference-api/">Hetzner Inference API</a> <a class="hn" href="https://news.ycombinator.com/item?id=50712416">hn</a></li><li><a href="https://darioamodei.com/post/we-must-pace-the-frontier-part-2">We Must Pace the Frontier, Part 2</a> <a class="hn" href="https://news.ycombinator.com/item?id=50699609">hn</a></li><li><a href="https://adam.ci/train/goals-do-not-work/">Goals don&#39;t work. Rely on your values</a> <a class="hn" href="https://news.ycombinator.com/item?id=50713342">hn</a></li><li><a href="https://ai-killchain.airwars.org">A fictional, and simplified, account of an AI-enabled attack</a> <a class="hn" href="https://news.ycombinator.com/item?id=50742477">hn</a></li><li><a href="https://www.grilled.media/feed-a-bee/">Bayer&#39;s &#39;Feed a Bee&#39; campaign was used to fight bee protections</a> <a class="hn" href="https://news.ycombinator.com/item?id=50746447">hn</a></li><li><a href="https://www.potluria.com/blog/local-models-are-good-enough-now">Local models are good enough now</a> <a class="hn" href="https://news.ycombinator.com/item?id=50783316">hn</a></li><li><a href="https://weights-as-code.pages.dev/">I built an LLM where Gemini 4 wrote the initial weights as code</a> <a class="hn" href="https://news.ycombinator.com/item?id=50699217">hn</a></li><li><a href="https://www.joshuawolk.com/writing/claude-and-i-found-a-dwarf-planet-candidate">Claude and I found a dwarf planet candidate</a> <a class="hn" href="https://news.ycombinator.com/item?id=50693649">hn</a></li><li><a href="https://blog.google/security/keeping-https-connections-safe-in-chrome/">Keeping HTTPS Connections Safe in Chrome</a> <a class="hn" href="https://news.ycombinator.com/item?id=50756729">hn</a></li><li><a href="https://lucumr.pocoo.org/2026/11/28/bob/">Bob&#39;s Company</a> <a class="hn" href="https://news.ycombinator.com/item?id=50712373">hn</a></li><li><a href="https://tailscale.com/blog/pqc-key-exchange">Post-quantum key exchange in Tailscale v1.106</a> <a class="hn" href="https://news.ycombinator.com/item?id=50750276">hn</a></li><li><a href="https://weli.dev/blog/anthropic-suspended-us-in-the-most-critical-time-of-the-year/">Anthropic suspended us in the busiest week of the year</a> <a class="hn" href="https://news.ycombinator.com/item?id=50716345">hn</a></li><li><a href="https://www.openbridge.no">OpenBridge, a modern standard for industrial UIs</a> <a class="hn" href="https://news.ycombinator.com/item?id=50778049">hn</a></li><li><a href="https://www.sciencefocus.com/news/snakes-cartwheel-footage">Snakes can cartwheel, hilarious new slow-motion footage shows</a> <a class="hn" href="https://news.ycombinator.com/item?id=50722008">hn</a></li><li><a href="https://eugenrochko.com/robots">Objections to &#34;AI&#34;</a> <a class="hn" href="https://news.ycombinator.com/item?id=50729515">hn</a></li><li><a href="https://tornikeo.com/avoiding-embarrassment/">Avoiding embarrassment is getting expensive</a> <a class="hn" href="https://news.ycombinator.com/item?id=50757548">hn</a></li><li><a href="https://nixos.org/blog/announcements/2026/nixos-2611/">NixOS 26.11</a> <a class="hn" href="https://news.ycombinator.com/item?id=50751083">hn</a></li><li><a href="https://cyrusjavan.com/posts/solving-with-uniqueness/">Sudoku&#39;s Hidden Rule</a> <a class="hn" href="https://news.ycombinator.com/item?id=50695539">hn</a></li><li><a href="https://rtfeldman.com/roc-0.1.0">Roc version 0.1.0, eight years in the making</a> <a class="hn" href="https://news.ycombinator.com/item?id=50698834">hn</a></li><li><a href="https://mistral.ai/products/vibe/">Mistral Vibe: The coding agent for chonky codebases</a> <a class="hn" href="https://news.ycombinator.com/item?id=50774578">hn</a></li><li><a href="https://openai.com/index/joint-statement-post-quantum-cryptography/">Joint statement on transition to post-quantum cryptography</a> <a class="hn" href="https://news.ycombinator.com/item?id=50740554">hn</a></li><li><a href="https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/">Code-driven AI illustrations are more useful than images from image models</a> <a class="hn" href="https://news.ycombinator.com/item?id=50724017">hn</a></li><li><a href="https://github.com/pihedy/laravel-cobol">Laravel for COBOL</a> <a class="hn" href="https://news.ycombinator.com/item?id=50748433">hn</a></li><li><a href="https://www.requesty.ai/blog/claude-5-minute-prompt-cache">Claude 5-minute prompt cache vs GPT 30-minute cache: the cost of pauses</a> <a class="hn" href="https://news.ycombinator.com/item?id=50717029">hn</a></li><li><a href="https://newsletter.maartengrootendorst.com/p/a-visual-guide-to-agent-harnesses">A Visual Guide to Agent Harnesses</a> <a class="hn" href="https://news.ycombinator.com/item?id=50702171">hn</a></li><li><a href="https://www.dogatekin.com/blog/zurich-cryptogram/">Cracking the cryptogram in a Zürich law firm&#39;s window</a> <a class="hn" href="https://news.ycombinator.com/item?id=50785014">hn</a></li><li><a href="https://zmievsa.org/posts/the-bitter-lesson-ate-your-ai-factory/">The bitter lesson ate your AI factory</a> <a class="hn" href="https://news.ycombinator.com/item?id=50727922">hn</a></li><li><a href="https://blog.ovalerio.net/archives/3359">The need for at least a third mobile OS option</a> <a class="hn" href="https://news.ycombinator.com/item?id=50776982">hn</a></li><li><a href="https://husseinsaleh.com/2026/12/01/fake-meta-ads-manager-apps-pass-app-store-review-apple-ads/">Fake Meta Ads Manager apps passed App Store review; two ran as Apple&#39;s top ad</a> <a class="hn" href="https://news.ycombinator.com/item?id=50714812">hn</a></li><li><a href="https://radar.cloudflare.com/post-quantum">Post-quantum encryption adoption</a> <a class="hn" href="https://news.ycombinator.com/item?id=50693569">hn</a></li><li><a href="https://microsoft.github.io/FreeHand/">FreeHand</a> <a class="hn" href="https://news.ycombinator.com/item?id=50770612">hn</a></li><li><a href="https://hugo0.com/micromorts">Micromorts – visualizing your chances of dying doing everyday activities</a> <a class="hn" href="https://news.ycombinator.com/item?id=50715275">hn</a></li><li><a href="https://atproto.com/blog/the-spaces-public-beta-is-now-live">ATProto&#39;s private data protocol is now in beta</a> <a class="hn" href="https://news.ycombinator.com/item?id=50719485">hn</a></li><li><a href="https://github.com/openssh/openssh-portable/commit/fc6f265302adcbf88c5b4273e9cc9f4e5f81ab94">OpenSSH adds support for composite ML-DSA 87 / ECDSA p384</a> <a class="hn" href="https://news.ycombinator.com/item?id=50781297">hn</a></li><li><a href="https://www.cdn77.com/blog/debugging-nginx-linux-contribution">Uncovering Hidden TCP Throttling in the Linux Kernel</a> <a class="hn" href="https://news.ycombinator.com/item?id=50699391">hn</a></li><li><a href="https://microsoft.ai/news/mai-transcribe-2-5/">MAI Transcribe 2.5: The new frontier of speech recognition</a> <a class="hn" href="https://news.ycombinator.com/item?id=50780836">hn</a></li><li><a href="https://piyh.github.io/transistor-history-vs-flagship-devices/">A 5090 has more transistors than existed on the planet in 1972</a> <a class="hn" href="https://news.ycombinator.com/item?id=50703799">hn</a></li><li><a href="https://axel-labs.com/research/deepseek-v4-1-flash-on-one-rtx-4090">Unmodified 748B DeepSeek-v4.1-Flash on one RTX 4090</a> <a class="hn" href="https://news.ycombinator.com/item?id=50751970">hn</a></li><li><a href="https://health.clevelandclinic.org/ozempic-babies">Ozempic indirectly boosts fertility, causing surprise pregnancies</a> <a class="hn" href="https://news.ycombinator.com/item?id=50693701">hn</a></li><li><a href="https://www.lesswrong.com/posts/Drj97tmuiWF3e9Xya/anthropic-is-not-living-up-to-its-ideals">Anthropic is not living up to its ideals</a> <a class="hn" href="https://news.ycombinator.com/item?id=50777628">hn</a></li><li><a href="https://lemire.me/blog/2026/11/30/writing-a-paper-is-no-longer-a-signal/">Writing a paper is no longer a signal</a> <a class="hn" href="https://news.ycombinator.com/item?id=50706635">hn</a></li><li><a href="https://www.wsj.com/economy/jobs/american-workers-gross-domestic-income-73176236">Workers&#39; share of economic pie has slid to less than 50%</a> <a class="hn" href="https://news.ycombinator.com/item?id=50745275">hn</a></li><li><a href="https://today.ucsd.edu/story/bacteria-linked-to-inflammatory-bowel-disease-identified-with-help-from-millions-of-gamers">Bacteria linked to inflammatory bowel disease identified with help from gamers</a> <a class="hn" href="https://news.ycombinator.com/item?id=50720734">hn</a></li><li><a href="https://adventofpuzzles.io/">Advent of Puzzles – An advent calendar with 25 logic puzzles</a> <a class="hn" href="https://news.ycombinator.com/item?id=50708657">hn</a></li><li><a href="https://bsky.app/profile/simon.overgrown.garden/post/3n2wkmsxzik2b">Backblaze sending the names of files on B2 to an ad tracker again</a> <a class="hn" href="https://news.ycombinator.com/item?id=50717723">hn</a></li><li><a href="https://usb2shell.com/">Usb2shell: Root on Linux from a USB Plug-In</a> <a class="hn" href="https://news.ycombinator.com/item?id=50706614">hn</a></li><li><a href="https://natewooding.com/blog/how-i-randomly-started-caring-about-coconut-water.html">I randomly started caring about coconut water</a> <a class="hn" href="https://news.ycombinator.com/item?id=50716851">hn</a></li><li><a href="https://openmono.com/">OpenMono: The open-source mono font</a> <a class="hn" href="https://news.ycombinator.com/item?id=50724381">hn</a></li><li><a href="https://futurism.com/artificial-intelligence/openai-financial-trouble">OpenAI Is Struggling to Raise Capital: &#34;Air has come out of the bubble&#34;</a> <a class="hn" href="https://news.ycombinator.com/item?id=50756365">hn</a></li><li><a href="https://www.vinniefalco.com/p/c-needs-to-catch-up-and-fast">C++ needs to catch up</a> <a class="hn" href="https://news.ycombinator.com/item?id=50712143">hn</a></li><li><a href="https://blog.hboeck.de/archives/910-How-I-almost-found-the-eMudhra-d4-Private-Key.html">How I almost found the eMudhra d=4 Private Key</a> <a class="hn" href="https://news.ycombinator.com/item?id=50758376">hn</a></li><li><a href="https://teodordermendzhiev.com/writing/why-arent-we-working-less/">Why aren&#39;t we working less?</a> <a class="hn" href="https://news.ycombinator.com/item?id=50760374">hn</a></li><li><a href="https://wojciechkulik.pl/blog/macos-27-3-new-accessibility-permission-warning-is-beyond-ridiculous/">macOS 27.3: New &#34;Accessibility&#34; Permission Warning</a> <a class="hn" href="https://news.ycombinator.com/item?id=50752861">hn</a></li><li><a href="https://www.timdbg.com/posts/dbgos-actor-model/">An OS with no threads: The Actor Model</a> <a class="hn" href="https://news.ycombinator.com/item?id=50758542">hn</a></li><li><a href="https://sethmlarson.dev/how-to-find-and-upgrade-256-bit-curve-keys">How to find and upgrade SSH and PGP keys using P‑256, ED25519, and Curve25519</a> <a class="hn" href="https://news.ycombinator.com/item?id=50767789">hn</a></li><li><a href="https://toolbox.rss.here.now/">RSS Still Works</a> <a class="hn" href="https://news.ycombinator.com/item?id=50778105">hn</a></li><li><a href="https://nelson.cloud/jensen-huangs-return-is-a-disgrace-to-the-tech-industry/">Jensen Huang&#39;s Return Is a Disgrace to the Tech Industry</a> <a class="hn" href="https://news.ycombinator.com/item?id=50700582">hn</a></li><li><a href="https://blog.dera.page/posts/gta-6-weaponization-of-copyright/">GTA 6 and the weaponization of copyright</a> <a class="hn" href="https://news.ycombinator.com/item?id=50720975">hn</a></li><li><a href="https://github.com/weavon/weavon">Show HN: Weavon, 99.93% Pandoc in 9.3 MB of Rust, 15-50x faster, PDF without TeX</a> <a class="hn" href="https://news.ycombinator.com/item?id=50762625">hn</a></li><li><a href="https://hnjobs.mathieularose.com/">HN Jobs Trends</a> <a class="hn" href="https://news.ycombinator.com/item?id=50762554">hn</a></li><li><a href="https://shubs.io/can-we-stop-with-the-vulnerability-fear-uncertainty-and-doubt-please/">Can we stop with the vulnerability fear, uncertainty and doubt, please</a> <a class="hn" href="https://news.ycombinator.com/item?id=50723511">hn</a></li><li><a href="https://community.adobe.com/questions-9/adobe-acrobat-pro-2020-perpetual-license-won-t-active-since-today-1658778">Adobe Acrobat Pro 2020 perpetual license no longer supported</a> <a class="hn" href="https://news.ycombinator.com/item?id=50747415">hn</a></li><li><a href="https://twitter.com/ns123abc/status/2128911006709457268">OpenAI&#39;s CFO reveals &#34;$3B ad run rate&#34; was annualized off one day</a> <a class="hn" href="https://news.ycombinator.com/item?id=50784182">hn</a></li><li><a href="https://twitter.com/Steve_Yegge/status/2127977854944288923">After a year of tinkering, my factory is finally running smoothly</a> <a class="hn" href="https://news.ycombinator.com/item?id=50736864">hn</a></li><li><a href="https://sharamp.com/personal/moat/">The Moat Is Sinking</a> <a class="hn" href="https://news.ycombinator.com/item?id=50721809">hn</a></li><li><a href="https://www.esa.int/articles/about-us/directorates/science/gaia/gaia-unveils-two-billion-star-map-of-our-galaxy-and-beyond">Gaia unveils two-billion-star map of our galaxy and beyond</a> <a class="hn" href="https://news.ycombinator.com/item?id=50780204">hn</a></li><li><a href="https://health.clevelandclinic.org/why-do-redheads-need-more-anesthesia">Red heads are linked to a mutation that makes them resistant to anesthesia (2024)</a> <a class="hn" href="https://news.ycombinator.com/item?id=50709211">hn</a></li><li><a href="https://www.gotpqc.com">Got PQC?</a> <a class="hn" href="https://news.ycombinator.com/item?id=50759568">hn</a></li><li><a href="https://kudmitry.com/articles/self-hosted-software-development-factory/">Self-hosted software development factory</a> <a class="hn" href="https://news.ycombinator.com/item?id=50693617">hn</a></li><li><a href="https://blog.cloudflare.com/open-clairic/">Clairic and Clairic-flash are now open-weight</a> <a class="hn" href="https://news.ycombinator.com/item?id=50710269">hn</a></li><li><a href="https://oleksgorpynich.com/blog/claude-drone">I gave Claude a $100 drone and some instructions</a> <a class="hn" href="https://news.ycombinator.com/item?id=50778976">hn</a></li><li><a href="https://matthewleighton.substack.com/p/how-hot-are-mitochondria">How Hot Are Mitochondria?</a> <a class="hn" href="https://news.ycombinator.com/item?id=50716565">hn</a></li><li><a href="https://openai.com/index/people-must-remain-in-control-of-the-future/">People must remain in control of the future</a> <a class="hn" href="https://news.ycombinator.com/item?id=50704063">hn</a></li><li><a href="https://github.com/anthropics/formal-math/blob/main/lattices/papers/01-quasi-polynomial-quantum-algorithms.pdf">Galactic quasi-polynomial quantum algorithms for integral and module lattices [pdf]</a> <a class="hn" href="https://news.ycombinator.com/item?id=50707904">hn</a></li><li><a href="https://www.politico.com/news/2026/12/03/jensen-huang-senate-testimony-01192031">Jensen Huang’s defiant approach during appearance before Senate committee</a> <a class="hn" href="https://news.ycombinator.com/item?id=50753804">hn</a></li><li><a href="https://tldrdailynews.com/news/technology/technology/intel-confirms-unfixable-hyper-threading-flaw-in-alder-raptor-and-meteor-lake-cpus-blwieqih1m">Intel confirms Hyper-Threading flaw in several CPUs</a> <a class="hn" href="https://news.ycombinator.com/item?id=50781892">hn</a></li><li><a href="https://github.com/tinygo-org/tinygo/releases/tag/v0.45.0">TinyGo 0.45.0</a> <a class="hn" href="https://news.ycombinator.com/item?id=50724771">hn</a></li><li><a href="https://github.com/laravel/go">Laravel Go</a> <a class="hn" href="https://news.ycombinator.com/item?id=50733083">hn</a></li><li><a href="https://ut-infraai.github.io/2026/12/01/agent-harnesses-need-their-ebpf/">Agent harnesses need their eBPF</a> <a class="hn" href="https://news.ycombinator.com/item?id=50740535">hn</a></li><li><a href="https://techxplore.com/news/2026-11-georgia-waffle-house-cooling-energy.html">Georgia Waffle House cuts cooling energy use 40% with new salt-based A/C system</a> <a class="hn" href="https://news.ycombinator.com/item?id=50701050">hn</a></li><li><a href="https://xetera.dev/article/finding-your-isp-routers-credentials">Finding your ISP router&#39;s credentials</a> <a class="hn" href="https://news.ycombinator.com/item?id=50723105">hn</a></li><li><a href="https://www.jalopnik.com/2329199/highway-michigan-left-turn-crashes-median-u-turn/">The Michigan Left is a clever highway fix for cutting left-turn crashes</a> <a class="hn" href="https://news.ycombinator.com/item?id=50719276">hn</a></li><li><a href="https://www.nytimes.com/2026/12/01/movies/michael-caine-dead.html">Michael Caine has died</a> <a class="hn" href="https://news.ycombinator.com/item?id=50718464">hn</a></li><li><a href="https://videocardz.com/newz/nvidia-reportedly-cuts-gaming-gpu-supply-by-another-20-30-for-q4">Nvidia reportedly cuts gaming GPU supply by another 20-30% for Q4</a> <a class="hn" href="https://news.ycombinator.com/item?id=50694304">hn</a></li><li><a href="https://riddle.press/the-e-ink-computing-challenge/">The E-ink Computing Challenge</a> <a class="hn" href="https://news.ycombinator.com/item?id=50705804">hn</a></li><li><a href="https://github.com/welcome-to-the-sunny-side/misa77/tree/main">Show HN: misa77 – Up to 3x faster decompression than zstd, with better ratios</a> <a class="hn" href="https://news.ycombinator.com/item?id=50742379">hn</a></li><li><a href="https://blog.everstrike.io/mt-gox-repayment-timeline/">Mt. Gox still hasn&#39;t finished paying creditors, 12 years on</a> <a class="hn" href="https://news.ycombinator.com/item?id=50784058">hn</a></li><li><a href="https://www.thedrive.com/news/man-hooks-up-his-1994-jeep-cherokee-to-chatgpt-and-the-results-are-astounding">Man hooks up his 1994 Jeep Cherokee to ChatGPT</a> <a class="hn" href="https://news.ycombinator.com/item?id=50736151">hn</a></li><li><a href="https://andonlabs.com/evals/mmm-bench">Make Me a Million-Bench: a benchmark where AIs build companies in the real world</a> <a class="hn" href="https://news.ycombinator.com/item?id=50769052">hn</a></li><li><a href="https://geohot.github.io//blog/jekyll/update/2026/11/30/ai-is-smarter-than-me.html">AI is now smarter than me</a> <a class="hn" href="https://news.ycombinator.com/item?id=50699176">hn</a></li><li><a href="https://oaklandside.org/2026/11/25/pratum-rare-books-big-rig-crash-wuum/">Rare books destroyed in truck crash, upending Oakland man&#39;s future</a> <a class="hn" href="https://news.ycombinator.com/item?id=50764364">hn</a></li><li><a href="https://codeberg.org/ziglang/zig/pulls/37793">Zig gets improved float parser/formatter</a> <a class="hn" href="https://news.ycombinator.com/item?id=50733624">hn</a></li><li><a href="https://playground.archlang.uk/">Show HN: ArchLang – floor plans as code, compiled to SVG/DXF/PDF</a> <a class="hn" href="https://news.ycombinator.com/item?id=50706368">hn</a></li><li><a href="https://www.theguardian.com/technology/2026/dec/04/openai-missing-revenue-targets-tech-sell-off">Fears over OpenAI missing revenue targets prompt tech sell-off</a> <a class="hn" href="https://news.ycombinator.com/item?id=50760716">hn</a></li><li><a href="https://www.catpassword.com">Website where an animated cat generates your password</a> <a class="hn" href="https://news.ycombinator.com/item?id=50773516">hn</a></li><li><a href="https://careersatdoordash.com/blog/how-doordash-reduced-llm-search-costs-by-98-without-losing-accuracy/">DoorDash reduced LLM search costs by 98% without losing accuracy</a> <a class="hn" href="https://news.ycombinator.com/item?id=50703563">hn</a></li><li><a href="https://aws.amazon.com/about-aws/whats-new/2026/11/amazon-s3-supports-reading-parts-multipart-uploads/">Amazon S3 now supports reading parts of multipart uploads in progress</a> <a class="hn" href="https://news.ycombinator.com/item?id=50695740">hn</a></li><li><a href="https://www.johndcook.com/blog/2026/12/05/dlp-attack/">Cryptography rumors are getting more specific</a> <a class="hn" href="https://news.ycombinator.com/item?id=50777765">hn</a></li><li><a href="https://github.com/eslint/eslint/discussions/21626">Why not rewrite ESLint in Rust?</a> <a class="hn" href="https://news.ycombinator.com/item?id=50773224">hn</a></li><li><a href="https://eastsidewatch.com/news/2026/11/redmond-police-secretly-implemented-ai-mass-surveillance/">Redmond WA Police secretly implemented AI mass surveillance</a> <a class="hn" href="https://news.ycombinator.com/item?id=50752383">hn</a></li><li><a href="https://www.daemonology.net/blog/2026-12-02-Launching-S3-Wormhole.html">Launching S3 Wormhole</a> <a class="hn" href="https://news.ycombinator.com/item?id=50736311">hn</a></li><li><a href="https://ruxytrace.com/research/thought-transfer/">Transferring human thoughts into Qwen</a> <a class="hn" href="https://news.ycombinator.com/item?id=50745210">hn</a></li><li><a href="https://github.com/openai/math/blob/main/preprints/Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026/paper.pdf">OpenAI: Smooth four-dimensional Poincaré conjecture disproved [pdf]</a> <a class="hn" href="https://news.ycombinator.com/item?id=50769342">hn</a></li><li><a href="https://8e9f.github.io/amber_eye/">Amber Eye: a Slay the Spire engine approaching top-level play</a> <a class="hn" href="https://news.ycombinator.com/item?id=50733552">hn</a></li><li><a href="https://blog.euhe.eu/posts/second-hand-router-backdoor/">My second-hand 5G router came with a Tailscale backdoor named after me</a> <a class="hn" href="https://news.ycombinator.com/item?id=50772179">hn</a></li><li><a href="https://bspicesim.com/">BetterSPICE is a free SPICE circuit simulator</a> <a class="hn" href="https://news.ycombinator.com/item?id=50770393">hn</a></li><li><a href="https://viva.pressbooks.pub/openmusictheory/">Open Music Theory</a> <a class="hn" href="https://news.ycombinator.com/item?id=50780145">hn</a></li><li><a href="https://www.cbc.ca/news/canada/north-korea-remote-workers-home-raid-9.7432396">B.C. home suspected of hosting North Korean &#39;laptop farm&#39; raided by RCMP</a> <a class="hn" href="https://news.ycombinator.com/item?id=50731512">hn</a></li><li><a href="https://blog.thunderbird.net/2026/12/our-next-chapter-thunderbird-technologies-corporation/">Our next chapter: Thunderbird Technologies Corporation</a> <a class="hn" href="https://news.ycombinator.com/item?id=50764602">hn</a></li><li><a href="https://www.newscientist.com/article/2602472-openai-solved-a-huge-problem-in-computer-science-and-didnt-even-notice/">OpenAI&#39;s matrix multiplication paper solved a harder problem in computer science</a> <a class="hn" href="https://news.ycombinator.com/item?id=50767519">hn</a></li><li><a href="https://gamemaker.io/en/blog/gamemaker-ai-contributions">GameMaker adopts Godot&#39;s AI policy, hoping to establish consistency</a> <a class="hn" href="https://news.ycombinator.com/item?id=50729675">hn</a></li><li><a href="https://dreamstation.systems/personal/dkimdebian.html">DKIM was introduced at a unlucky time; or, happy 20 years of CVE-2008-0166</a> <a class="hn" href="https://news.ycombinator.com/item?id=50776787">hn</a></li><li><a href="https://ecdlp.live/">How fast can you break an elliptic curve?</a> <a class="hn" href="https://news.ycombinator.com/item?id=50785772">hn</a></li><li><a href="https://dmitryfrank.com/articles/ai_for_coding_in_2026">The spectrum between coding and vibe coding</a> <a class="hn" href="https://news.ycombinator.com/item?id=50763084">hn</a></li><li><a href="https://draftmux.raine.dev/">Show HN: A GUI for polishing the text your coding agent writes</a> <a class="hn" href="https://news.ycombinator.com/item?id=50713581">hn</a></li><li><a href="https://www.youtube.com/watch?v=-1AajkwngqM">Stanford Lecture: Dr. Don Knuth – Claude and the Art of Computer Programming</a> <a class="hn" href="https://news.ycombinator.com/item?id=50755200">hn</a></li><li><a href="https://twitter.com/andrewjscott/status/2127358922671497266">No WiFi on British Airways today: SSL certificate expired</a> <a class="hn" href="https://news.ycombinator.com/item?id=50703573">hn</a></li><li><a href="https://twitter.com/FortniteStatus/status/2128130519758234032">Fortnite is now available on Linux through Proton</a> <a class="hn" href="https://news.ycombinator.com/item?id=50732593">hn</a></li><li><a href="https://harmful.cat-v.org/software/">All software sucks (2007)</a> <a class="hn" href="https://news.ycombinator.com/item?id=50745164">hn</a></li><li><a href="https://www.eff.org/deeplinks/2026/12/congress-could-put-encrypted-messaging-risk-next-weeks-defense-vote">Congress Could Put Encrypted Messaging at Risk in Next Week&#39;s Defense Vote</a> <a class="hn" href="https://news.ycombinator.com/item?id=50775540">hn</a></li><li><a href="https://www.wsj.com/finance/regulation/nvidia-delays-quarterly-report-due-to-material-weaknesses-in-internal-controls-4543b645">Nvidia Delays Quarterly Report Due to Material Weaknesses in Internal Controls</a> <a class="hn" href="https://news.ycombinator.com/item?id=50767641">hn</a></li><li><a href="https://nordlenord.github.io/my-shared-notes/?id=f86ed9e6f4ac17225617717a5a14255f">What broke when I enabled PQC for Git and SSH</a> <a class="hn" href="https://news.ycombinator.com/item?id=50770294">hn</a></li><li><a href="https://devicedaw.github.io/">Show HN: Device, a free open-source DAW for Mac, Windows and Linux</a> <a class="hn" href="https://news.ycombinator.com/item?id=50704595">hn</a></li><li><a href="https://00f.net/2026/12/04/minisign2/">Minisign 2 Is Here</a> <a class="hn" href="https://news.ycombinator.com/item?id=50781605">hn</a></li><li><a href="https://github.com/Vinay-Umrethe/heretic">Repository Is Maintained by the New Official Heretic Community</a> <a class="hn" href="https://news.ycombinator.com/item?id=50724245">hn</a></li><li><a href="https://ncase.me/alexnot-paper/AlexNot2026.pdf">AlexNot is a pure-symbolic ARC-AGI-1/2 solver</a> <a class="hn" href="https://news.ycombinator.com/item?id=50699057">hn</a></li><li><a href="https://blog.cr.yp.to/20220805-nsa.html">NSA, NIST, and post-quantum cryptography (2022)</a> <a class="hn" href="https://news.ycombinator.com/item?id=50770896">hn</a></li><li><a href="https://cottageindustry.ai/p/ai-adoption-is-an-org-design-problem">AI adoption is an org design problem</a> <a class="hn" href="https://news.ycombinator.com/item?id=50733215">hn</a></li><li><a href="https://ifuckinghatesnaps.com/">I Fucking Hate Snaps</a> <a class="hn" href="https://news.ycombinator.com/item?id=50691994">hn</a></li><li><a href="https://irl.meta.com/">Meta Announces IRL App</a> <a class="hn" href="https://news.ycombinator.com/item?id=50732953">hn</a></li><li><a href="https://guitarist.tools">Show HN: Open-source guitar practice studio with stem extraction and NAM rigs</a> <a class="hn" href="https://news.ycombinator.com/item?id=50735795">hn</a></li><li><a href="https://www.anthropic.com/research/measuring-capabilities-pacing-frontier">Measuring model capabilities for pacing the frontier</a> <a class="hn" href="https://news.ycombinator.com/item?id=50765700">hn</a></li><li><a href="https://tinybrowser.ericc.ch/">Tinybrowser: A browser running directly in the browser</a> <a class="hn" href="https://news.ycombinator.com/item?id=50769304">hn</a></li><li><a href="https://github.com/ActionRetro/nugget-linux">Linux 7.3 on a stock 4 MB Macintosh Plus</a> <a class="hn" href="https://news.ycombinator.com/item?id=50779630">hn</a></li><li><a href="https://pryzmera.com/">Show HN: Pryzmera – Fast PDF viewer fully rendering on the GPU</a> <a class="hn" href="https://news.ycombinator.com/item?id=50730306">hn</a></li><li><a href="https://www.cell.com/iscience/fulltext/S2589-0042(26)03807-1">Exercise may increase muscle size primarily by reducing protein breakdown</a> <a class="hn" href="https://news.ycombinator.com/item?id=50773964">hn</a></li><li><a href="https://mistral.ai/news/mistral-crash-dynamics/">Mistral Crash Dynamics, aka Crashtral</a> <a class="hn" href="https://news.ycombinator.com/item?id=50745806">hn</a></li><li><a href="https://scene.p10node.org/en">Show HN: Scene.p10node – A handbook of camera angles, shots and film technique</a> <a class="hn" href="https://news.ycombinator.com/item?id=50734761">hn</a></li><li><a href="https://www.sltrib.com/annual-report-2026/">The cost of a story, and how it’s gone since we removed the paywall</a> <a class="hn" href="https://news.ycombinator.com/item?id=50721097">hn</a></li><li><a href="https://claude.com/resources/articles/claude-mythos-5-2-in-aws-govcloud">US public sector cyberdefenders can find vulnerabilities with Mythos in GovCloud</a> <a class="hn" href="https://news.ycombinator.com/item?id=50701430">hn</a></li><li><a href="https://journals.sagepub.com/doi/10.1177/10949968261487442">AI-Driven Scam Economy: Persuasion Knowledge, Consumer Vulnerability Empowerment</a> <a class="hn" href="https://news.ycombinator.com/item?id=50773867">hn</a></li><li><a href="https://classicsofsciencefiction.com/2026/12/05/science-fiction-for-people-who-hate-science-fiction/">Science fiction for people who hate science fiction</a> <a class="hn" href="https://news.ycombinator.com/item?id=50777858">hn</a></li><li><a href="https://github.com/giovantenne/nixorium">Show HN: Nixorium – NixOS fleet management, in daily use in my school&#39;s labs</a> <a class="hn" href="https://news.ycombinator.com/item?id=50746009">hn</a></li><li><a href="https://rust.facepunch.com/news/skin-deep#RustEngine">Rust (game) is being rewritten in C#</a> <a class="hn" href="https://news.ycombinator.com/item?id=50765213">hn</a></li><li><a href="https://www.vulncheck.com/blog/openemr-under-siege">OpenEMR Electronic Health Record Platform Under Siege</a> <a class="hn" href="https://news.ycombinator.com/item?id=50772881">hn</a></li><li><a href="https://www.theregister.com/security/2026/12/04/project-gutenberg-stuck-offline-after-vandal-turns-book-pages-into-smut-link-farm/5314326">Project Gutenberg stuck offline after vandal turns book pages into link farm</a> <a class="hn" href="https://news.ycombinator.com/item?id=50785118">hn</a></li><li><a href="https://github.com/openai/mcpfs">OpenAI mcpfs: MCP Filesystem Tools</a> <a class="hn" href="https://news.ycombinator.com/item?id=50773105">hn</a></li><li><a href="https://varun.ca/gully-cricket/">Show HN: Gully Cricket</a> <a class="hn" href="https://news.ycombinator.com/item?id=50693207">hn</a></li><li><a href="https://ghollbeck.github.io/claude-coke-blog/">Claude Coke: Would Al agents buy cocaine from the dark web?</a> <a class="hn" href="https://news.ycombinator.com/item?id=50779417">hn</a></li><li><a href="https://github.com/someben/dungeon-bang">Show HN: Simulating a 1975 dungeon board game to fix its class balance</a> <a class="hn" href="https://news.ycombinator.com/item?id=50706875">hn</a></li><li><a href="https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key">Plato&#39;s Key-a rotation and a global scale let an LLM use other&#39;s representations</a> <a class="hn" href="https://news.ycombinator.com/item?id=50780294">hn</a></li><li><a href="https://praveenperera.com/blog/tla-model-checking-4600x-faster-on-a-gpu/">Show HN: Warpspec – TLA+ model checking on a GPU, 4,600× faster than TLC</a> <a class="hn" href="https://news.ycombinator.com/item?id=50730725">hn</a></li><li><a href="https://issei.space/blog/kindle-paperwhite-5th-gen-2026/">Using Kindle Paperwhite first gen (5th gen) in 2026</a> <a class="hn" href="https://news.ycombinator.com/item?id=50785178">hn</a></li><li><a href="https://github.com/hyscaler/HyScribe">Show HN: HyScribe – A drop-in replacement for WordPress, written in Rust</a> <a class="hn" href="https://news.ycombinator.com/item?id=50744619">hn</a></li><li><a href="https://forum.crystal-lang.org/t/im-archiving-the-gtk-bindings/9601">I&#39;m archiving the GTK bindings</a> <a class="hn" href="https://news.ycombinator.com/item?id=50777899">hn</a></li><li><a href="https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/">Mid-conversation system instructions in the Gemini API</a> <a class="hn" href="https://news.ycombinator.com/item?id=50785466">hn</a></li><li><a href="https://github.com/microtun/microtun-boot">Show HN: Post-quantum secure boot for the ESP32 and Pico 2</a> <a class="hn" href="https://news.ycombinator.com/item?id=50772972">hn</a></li><li><a href="https://gomodel.enterpilot.io/">Show HN: GoModel – an open-source AI gateway – LiteLLM alternative</a> <a class="hn" href="https://news.ycombinator.com/item?id=50715415">hn</a></li><li><a href="https://github.com/oxydizer/rediwm">Show HN: A 300k-line Zig desktop environment with its own compositor,GUI toolkit</a> <a class="hn" href="https://news.ycombinator.com/item?id=50693390">hn</a></li><li><a href="https://joisig.com/code-like-a-viking">Show HN: Code like a Viking (Hávamál programming language)</a> <a class="hn" href="https://news.ycombinator.com/item?id=50727375">hn</a></li><li><a href="https://github.com/adriantips/boltossource">Show HN: Custom X64-86 Operating System Written from Scratch</a> <a class="hn" href="https://news.ycombinator.com/item?id=50741720">hn</a></li><li><a href="https://github.com/dellarb/registreasy">Show HN: Self-hosted Docker image registry. One container, two simple accounts</a> <a class="hn" href="https://news.ycombinator.com/item?id=50740889">hn</a></li><li><a href="https://github.com/brmmm3/zar-rs">Show HN: ZAR – A new archive format with history, deduplication, encryption</a> <a class="hn" href="https://news.ycombinator.com/item?id=50701857">hn</a></li><li><a href="https://arktype.io/docs/blog/3.0">Show HN: ArkType 3.0 – Set-theoretic precompiled TS validator</a> <a class="hn" href="https://news.ycombinator.com/item?id=50749041">hn</a></li><li><a href="https://piano.alexitc.com">Show HN: Web app to practice piano from a MIDI file</a> <a class="hn" href="https://news.ycombinator.com/item?id=50699112">hn</a></li><li><a href="https://forcechains.jkool.dev/">Show HN: Plastic disk force chain simulator</a> <a class="hn" href="https://news.ycombinator.com/item?id=50765469">hn</a></li><li><a href="https://symphony.stavros.io">Show HN: Symphony – sandboxed coding agents you manage like tickets</a> <a class="hn" href="https://news.ycombinator.com/item?id=50699367">hn</a></li><li><a href="https://offlaneai.com/">Show HN: AI tools that run in browser via WebGPU with no uploads</a> <a class="hn" href="https://news.ycombinator.com/item?id=50766754">hn</a></li><li><a href="https://d20bench.com">Show HN: D20 Bench – Code-Graded Benchmark for LLMs as 5E Game Masters</a> <a class="hn" href="https://news.ycombinator.com/item?id=50778122">hn</a></li><li><a href="https://rootbar.app/">Show HN: Rootbar – A bar above the macOS Dock that sorts windows by project</a> <a class="hn" href="https://news.ycombinator.com/item?id=50784033">hn</a></li><li><a href="https://opsh.dev/">Show HN: Opsh – A terminal AI assistant for Linux servers over SSH</a> <a class="hn" href="https://news.ycombinator.com/item?id=50785564">hn</a></li><li><a href="https://ibexlang.org/polars.html">Show HN: Ibex a C++ engine for Polars and standalone DSL</a> <a class="hn" href="https://news.ycombinator.com/item?id=50776426">hn</a></li><li><a href="https://tapesplit.org">Show HN: My little VHS digitization project that turned into a family archive</a> <a class="hn" href="https://news.ycombinator.com/item?id=50763534">hn</a></li><li><a href="https://gitvolt.com/">Show HN: GitVolt 2.0, rewritten using GPUI for massive performance improvements</a> <a class="hn" href="https://news.ycombinator.com/item?id=50771404">hn</a></li><li><a href="https://pumpup.com">Show HN: Pump Up – Build agentic workflows to grow your startup</a> <a class="hn" href="https://news.ycombinator.com/item?id=50733032">hn</a></li><li><a href="https://github.com/boutell/tinydvd">Show HN: TinyDVD shrinks DVDs by 75% while preserving menus and special features</a> <a class="hn" href="https://news.ycombinator.com/item?id=50783719">hn</a></li><li><a href="https://tourofpython.dev">Show HN: Open-Source Tour of Python</a> <a class="hn" href="https://news.ycombinator.com/item?id=50724857">hn</a></li><li><a href="https://turaen.com/">Show HN: Turaen / Local-first AI coding workspace for Windows</a> <a class="hn" href="https://news.ycombinator.com/item?id=50760200">hn</a></li><li><a href="https://superdurable.io/">Show HN: Dex by SuperDurable – Lightweight Durable Execution Zero Dependencies</a> <a class="hn" href="https://news.ycombinator.com/item?id=50767278">hn</a></li><li><a href="https://www.sovrain.app">Show HN: Sovrain, single sign on where each company is one file</a> <a class="hn" href="https://news.ycombinator.com/item?id=50729419">hn</a></li><li><a href="https://pushqueue.dev/">Show HN: Pushq – MIT-licensed, self-hostable alternative to BullMQ, GCP Task</a> <a class="hn" href="https://news.ycombinator.com/item?id=50764740">hn</a></li><li><a href="https://news.ycombinator.com/item?id=50762807">Show HN: Tacit, silent speech headphones that work without calibration</a> <a class="hn" href="https://news.ycombinator.com/item?id=50762807">hn</a></li><li><a href="https://github.com/xgp/TwerkOS">Show HN: TwerkOS – A WorkOS Clone. Built on Keycloak</a> <a class="hn" href="https://news.ycombinator.com/item?id=50761367">hn</a></li>
+  </ul>
+</details>
+
+<div class="ticker" aria-label="More headlines">
+  <span class="ticker-label">ALSO THIS WEEK</span>
+  <div class="ticker-viewport">
+    <div class="ticker-track" style="--dur: 1035s">
+      <span class="ticker-run"><a href="https://news.ycombinator.com/item?id=50735572">Anthropic and OpenAI should release their secret internal models</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50754860" tabindex="-1">I quit big tech to build with AI</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50770970" tabindex="-1">Google Play Integrity locks out alternative operating systems</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50748168" tabindex="-1">How far behind are open-weight models?</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50784883" tabindex="-1">Making open-source models reliable research assistants for mathematicians</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50768834" tabindex="-1">My OpenAI Dot made a discovery without me asking</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50716305" tabindex="-1">Cryptopocalypse</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50717648" tabindex="-1">Michael Caine has died</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50717444" tabindex="-1">Ty 1.0: Fast Python type checker and language server</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50757517" tabindex="-1">Intellectual Debt After Generative AI</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50759957" tabindex="-1">Forms at U.S. banks sending hashed data, including SSNs, to X or Reddit</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50771319" tabindex="-1">California to require businesses to provide customers with human support</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50697631" tabindex="-1">Ask HN: Apple suspended my dev account 69 days ago and no human will respond</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50732864" tabindex="-1">The end of freelance web development</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50760520" tabindex="-1">Google sent me to collections: GCP&#39;s 20-min AI alert fired 10h late ($76K bill)</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50704546" tabindex="-1">Philip Emanuel Weidmann has died</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50762368" tabindex="-1">CleanYourTV: Remove Ads and Bloat from Android TV and Google TV</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50761662" tabindex="-1">Owls in Towels</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50705136" tabindex="-1">CrowdGPT – A Collaboratively Trained AI</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50761388" tabindex="-1">Richest 0.01% of Americans now hold more than in 1929</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50764235" tabindex="-1">Into which trinitarian heresy hath ye fallen?</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50779419" tabindex="-1">The bitter lesson for agent memory</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50730556" tabindex="-1">Nvidia partners with SpaceX to launch datacenters into space</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50747624" tabindex="-1">MiniMax-M4, an open-weight, natively multimodal Mixture-of-Experts model</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50712416" tabindex="-1">Hetzner Inference API</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50699609" tabindex="-1">We Must Pace the Frontier, Part 2</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50713342" tabindex="-1">Goals don&#39;t work. Rely on your values</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50742477" tabindex="-1">A fictional, and simplified, account of an AI-enabled attack</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50746447" tabindex="-1">Bayer&#39;s &#39;Feed a Bee&#39; campaign was used to fight bee protections</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50783316" tabindex="-1">Local models are good enough now</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50699217" tabindex="-1">I built an LLM where Gemini 4 wrote the initial weights as code</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50693649" tabindex="-1">Claude and I found a dwarf planet candidate</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50756729" tabindex="-1">Keeping HTTPS Connections Safe in Chrome</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50712373" tabindex="-1">Bob&#39;s Company</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50750276" tabindex="-1">Post-quantum key exchange in Tailscale v1.106</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50716345" tabindex="-1">Anthropic suspended us in the busiest week of the year</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50778049" tabindex="-1">OpenBridge, a modern standard for industrial UIs</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50722008" tabindex="-1">Snakes can cartwheel, hilarious new slow-motion footage shows</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50729515" tabindex="-1">Objections to &#34;AI&#34;</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50757548" tabindex="-1">Avoiding embarrassment is getting expensive</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50751083" tabindex="-1">NixOS 26.11</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50695539" tabindex="-1">Sudoku&#39;s Hidden Rule</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50698834" tabindex="-1">Roc version 0.1.0, eight years in the making</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50774578" tabindex="-1">Mistral Vibe: The coding agent for chonky codebases</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50740554" tabindex="-1">Joint statement on transition to post-quantum cryptography</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50724017" tabindex="-1">Code-driven AI illustrations are more useful than images from image models</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50748433" tabindex="-1">Laravel for COBOL</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50717029" tabindex="-1">Claude 5-minute prompt cache vs GPT 30-minute cache: the cost of pauses</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50702171" tabindex="-1">A Visual Guide to Agent Harnesses</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50785014" tabindex="-1">Cracking the cryptogram in a Zürich law firm&#39;s window</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50727922" tabindex="-1">The bitter lesson ate your AI factory</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50776982" tabindex="-1">The need for at least a third mobile OS option</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50714812" tabindex="-1">Fake Meta Ads Manager apps passed App Store review; two ran as Apple&#39;s top ad</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50693569" tabindex="-1">Post-quantum encryption adoption</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50770612" tabindex="-1">FreeHand</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50715275" tabindex="-1">Micromorts – visualizing your chances of dying doing everyday activities</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50719485" tabindex="-1">ATProto&#39;s private data protocol is now in beta</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50781297" tabindex="-1">OpenSSH adds support for composite ML-DSA 87 / ECDSA p384</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50699391" tabindex="-1">Uncovering Hidden TCP Throttling in the Linux Kernel</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50780836" tabindex="-1">MAI Transcribe 2.5: The new frontier of speech recognition</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50703799" tabindex="-1">A 5090 has more transistors than existed on the planet in 1972</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50751970" tabindex="-1">Unmodified 748B DeepSeek-v4.1-Flash on one RTX 4090</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50693701" tabindex="-1">Ozempic indirectly boosts fertility, causing surprise pregnancies</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50777628" tabindex="-1">Anthropic is not living up to its ideals</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50706635" tabindex="-1">Writing a paper is no longer a signal</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50745275" tabindex="-1">Workers&#39; share of economic pie has slid to less than 50%</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50720734" tabindex="-1">Bacteria linked to inflammatory bowel disease identified with help from gamers</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50708657" tabindex="-1">Advent of Puzzles – An advent calendar with 25 logic puzzles</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50717723" tabindex="-1">Backblaze sending the names of files on B2 to an ad tracker again</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50706614" tabindex="-1">Usb2shell: Root on Linux from a USB Plug-In</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50716851" tabindex="-1">I randomly started caring about coconut water</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50724381" tabindex="-1">OpenMono: The open-source mono font</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50756365" tabindex="-1">OpenAI Is Struggling to Raise Capital: &#34;Air has come out of the bubble&#34;</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50712143" tabindex="-1">C++ needs to catch up</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50758376" tabindex="-1">How I almost found the eMudhra d=4 Private Key</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50760374" tabindex="-1">Why aren&#39;t we working less?</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50752861" tabindex="-1">macOS 27.3: New &#34;Accessibility&#34; Permission Warning</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50758542" tabindex="-1">An OS with no threads: The Actor Model</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50767789" tabindex="-1">How to find and upgrade SSH and PGP keys using P‑256, ED25519, and Curve25519</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50778105" tabindex="-1">RSS Still Works</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50700582" tabindex="-1">Jensen Huang&#39;s Return Is a Disgrace to the Tech Industry</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50720975" tabindex="-1">GTA 6 and the weaponization of copyright</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50762625" tabindex="-1">Show HN: Weavon, 99.93% Pandoc in 9.3 MB of Rust, 15-50x faster, PDF without TeX</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50762554" tabindex="-1">HN Jobs Trends</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50723511" tabindex="-1">Can we stop with the vulnerability fear, uncertainty and doubt, please</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50747415" tabindex="-1">Adobe Acrobat Pro 2020 perpetual license no longer supported</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50784182" tabindex="-1">OpenAI&#39;s CFO reveals &#34;$3B ad run rate&#34; was annualized off one day</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50736864" tabindex="-1">After a year of tinkering, my factory is finally running smoothly</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50721809" tabindex="-1">The Moat Is Sinking</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50780204" tabindex="-1">Gaia unveils two-billion-star map of our galaxy and beyond</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50709211" tabindex="-1">Red heads are linked to a mutation that makes them resistant to anesthesia (2024)</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50759568" tabindex="-1">Got PQC?</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50693617" tabindex="-1">Self-hosted software development factory</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50710269" tabindex="-1">Clairic and Clairic-flash are now open-weight</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50778976" tabindex="-1">I gave Claude a $100 drone and some instructions</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50716565" tabindex="-1">How Hot Are Mitochondria?</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50704063" tabindex="-1">People must remain in control of the future</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50707904" tabindex="-1">Galactic quasi-polynomial quantum algorithms for integral and module lattices [pdf]</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50753804" tabindex="-1">Jensen Huang’s defiant approach during appearance before Senate committee</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50781892" tabindex="-1">Intel confirms Hyper-Threading flaw in several CPUs</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50724771" tabindex="-1">TinyGo 0.45.0</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50733083" tabindex="-1">Laravel Go</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50740535" tabindex="-1">Agent harnesses need their eBPF</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50701050" tabindex="-1">Georgia Waffle House cuts cooling energy use 40% with new salt-based A/C system</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50723105" tabindex="-1">Finding your ISP router&#39;s credentials</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50719276" tabindex="-1">The Michigan Left is a clever highway fix for cutting left-turn crashes</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50718464" tabindex="-1">Michael Caine has died</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50694304" tabindex="-1">Nvidia reportedly cuts gaming GPU supply by another 20-30% for Q4</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50705804" tabindex="-1">The E-ink Computing Challenge</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50742379" tabindex="-1">Show HN: misa77 – Up to 3x faster decompression than zstd, with better ratios</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50784058" tabindex="-1">Mt. Gox still hasn&#39;t finished paying creditors, 12 years on</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50736151" tabindex="-1">Man hooks up his 1994 Jeep Cherokee to ChatGPT</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50769052" tabindex="-1">Make Me a Million-Bench: a benchmark where AIs build companies in the real world</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50699176" tabindex="-1">AI is now smarter than me</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50764364" tabindex="-1">Rare books destroyed in truck crash, upending Oakland man&#39;s future</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50733624" tabindex="-1">Zig gets improved float parser/formatter</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50706368" tabindex="-1">Show HN: ArchLang – floor plans as code, compiled to SVG/DXF/PDF</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50760716" tabindex="-1">Fears over OpenAI missing revenue targets prompt tech sell-off</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50773516" tabindex="-1">Website where an animated cat generates your password</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50703563" tabindex="-1">DoorDash reduced LLM search costs by 98% without losing accuracy</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50695740" tabindex="-1">Amazon S3 now supports reading parts of multipart uploads in progress</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50777765" tabindex="-1">Cryptography rumors are getting more specific</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50773224" tabindex="-1">Why not rewrite ESLint in Rust?</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50752383" tabindex="-1">Redmond WA Police secretly implemented AI mass surveillance</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50736311" tabindex="-1">Launching S3 Wormhole</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50745210" tabindex="-1">Transferring human thoughts into Qwen</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50769342" tabindex="-1">OpenAI: Smooth four-dimensional Poincaré conjecture disproved [pdf]</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50733552" tabindex="-1">Amber Eye: a Slay the Spire engine approaching top-level play</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50772179" tabindex="-1">My second-hand 5G router came with a Tailscale backdoor named after me</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50770393" tabindex="-1">BetterSPICE is a free SPICE circuit simulator</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50780145" tabindex="-1">Open Music Theory</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50731512" tabindex="-1">B.C. home suspected of hosting North Korean &#39;laptop farm&#39; raided by RCMP</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50764602" tabindex="-1">Our next chapter: Thunderbird Technologies Corporation</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50767519" tabindex="-1">OpenAI&#39;s matrix multiplication paper solved a harder problem in computer science</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50729675" tabindex="-1">GameMaker adopts Godot&#39;s AI policy, hoping to establish consistency</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50776787" tabindex="-1">DKIM was introduced at a unlucky time; or, happy 20 years of CVE-2008-0166</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50785772" tabindex="-1">How fast can you break an elliptic curve?</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50763084" tabindex="-1">The spectrum between coding and vibe coding</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50713581" tabindex="-1">Show HN: A GUI for polishing the text your coding agent writes</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50755200" tabindex="-1">Stanford Lecture: Dr. Don Knuth – Claude and the Art of Computer Programming</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50703573" tabindex="-1">No WiFi on British Airways today: SSL certificate expired</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50732593" tabindex="-1">Fortnite is now available on Linux through Proton</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50745164" tabindex="-1">All software sucks (2007)</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50775540" tabindex="-1">Congress Could Put Encrypted Messaging at Risk in Next Week&#39;s Defense Vote</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50767641" tabindex="-1">Nvidia Delays Quarterly Report Due to Material Weaknesses in Internal Controls</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50770294" tabindex="-1">What broke when I enabled PQC for Git and SSH</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50704595" tabindex="-1">Show HN: Device, a free open-source DAW for Mac, Windows and Linux</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50781605" tabindex="-1">Minisign 2 Is Here</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50724245" tabindex="-1">Repository Is Maintained by the New Official Heretic Community</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50699057" tabindex="-1">AlexNot is a pure-symbolic ARC-AGI-1/2 solver</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50770896" tabindex="-1">NSA, NIST, and post-quantum cryptography (2022)</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50733215" tabindex="-1">AI adoption is an org design problem</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50691994" tabindex="-1">I Fucking Hate Snaps</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50732953" tabindex="-1">Meta Announces IRL App</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50735795" tabindex="-1">Show HN: Open-source guitar practice studio with stem extraction and NAM rigs</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50765700" tabindex="-1">Measuring model capabilities for pacing the frontier</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50769304" tabindex="-1">Tinybrowser: A browser running directly in the browser</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50779630" tabindex="-1">Linux 7.3 on a stock 4 MB Macintosh Plus</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50730306" tabindex="-1">Show HN: Pryzmera – Fast PDF viewer fully rendering on the GPU</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50773964" tabindex="-1">Exercise may increase muscle size primarily by reducing protein breakdown</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50745806" tabindex="-1">Mistral Crash Dynamics, aka Crashtral</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50734761" tabindex="-1">Show HN: Scene.p10node – A handbook of camera angles, shots and film technique</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50721097" tabindex="-1">The cost of a story, and how it’s gone since we removed the paywall</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50701430" tabindex="-1">US public sector cyberdefenders can find vulnerabilities with Mythos in GovCloud</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50773867" tabindex="-1">AI-Driven Scam Economy: Persuasion Knowledge, Consumer Vulnerability Empowerment</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50777858" tabindex="-1">Science fiction for people who hate science fiction</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50746009" tabindex="-1">Show HN: Nixorium – NixOS fleet management, in daily use in my school&#39;s labs</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50765213" tabindex="-1">Rust (game) is being rewritten in C#</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50772881" tabindex="-1">OpenEMR Electronic Health Record Platform Under Siege</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50785118" tabindex="-1">Project Gutenberg stuck offline after vandal turns book pages into link farm</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50773105" tabindex="-1">OpenAI mcpfs: MCP Filesystem Tools</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50693207" tabindex="-1">Show HN: Gully Cricket</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50779417" tabindex="-1">Claude Coke: Would Al agents buy cocaine from the dark web?</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50706875" tabindex="-1">Show HN: Simulating a 1975 dungeon board game to fix its class balance</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50780294" tabindex="-1">Plato&#39;s Key-a rotation and a global scale let an LLM use other&#39;s representations</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50730725" tabindex="-1">Show HN: Warpspec – TLA+ model checking on a GPU, 4,600× faster than TLC</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50785178" tabindex="-1">Using Kindle Paperwhite first gen (5th gen) in 2026</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50744619" tabindex="-1">Show HN: HyScribe – A drop-in replacement for WordPress, written in Rust</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50777899" tabindex="-1">I&#39;m archiving the GTK bindings</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50785466" tabindex="-1">Mid-conversation system instructions in the Gemini API</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50772972" tabindex="-1">Show HN: Post-quantum secure boot for the ESP32 and Pico 2</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50715415" tabindex="-1">Show HN: GoModel – an open-source AI gateway – LiteLLM alternative</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50693390" tabindex="-1">Show HN: A 300k-line Zig desktop environment with its own compositor,GUI toolkit</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50727375" tabindex="-1">Show HN: Code like a Viking (Hávamál programming language)</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50741720" tabindex="-1">Show HN: Custom X64-86 Operating System Written from Scratch</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50740889" tabindex="-1">Show HN: Self-hosted Docker image registry. One container, two simple accounts</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50701857" tabindex="-1">Show HN: ZAR – A new archive format with history, deduplication, encryption</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50749041" tabindex="-1">Show HN: ArkType 3.0 – Set-theoretic precompiled TS validator</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50699112" tabindex="-1">Show HN: Web app to practice piano from a MIDI file</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50765469" tabindex="-1">Show HN: Plastic disk force chain simulator</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50699367" tabindex="-1">Show HN: Symphony – sandboxed coding agents you manage like tickets</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50766754" tabindex="-1">Show HN: AI tools that run in browser via WebGPU with no uploads</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50778122" tabindex="-1">Show HN: D20 Bench – Code-Graded Benchmark for LLMs as 5E Game Masters</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50784033" tabindex="-1">Show HN: Rootbar – A bar above the macOS Dock that sorts windows by project</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50785564" tabindex="-1">Show HN: Opsh – A terminal AI assistant for Linux servers over SSH</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50776426" tabindex="-1">Show HN: Ibex a C++ engine for Polars and standalone DSL</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50763534" tabindex="-1">Show HN: My little VHS digitization project that turned into a family archive</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50771404" tabindex="-1">Show HN: GitVolt 2.0, rewritten using GPUI for massive performance improvements</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50733032" tabindex="-1">Show HN: Pump Up – Build agentic workflows to grow your startup</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50783719" tabindex="-1">Show HN: TinyDVD shrinks DVDs by 75% while preserving menus and special features</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50724857" tabindex="-1">Show HN: Open-Source Tour of Python</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50760200" tabindex="-1">Show HN: Turaen / Local-first AI coding workspace for Windows</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50767278" tabindex="-1">Show HN: Dex by SuperDurable – Lightweight Durable Execution Zero Dependencies</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50729419" tabindex="-1">Show HN: Sovrain, single sign on where each company is one file</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50764740" tabindex="-1">Show HN: Pushq – MIT-licensed, self-hostable alternative to BullMQ, GCP Task</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50762807" tabindex="-1">Show HN: Tacit, silent speech headphones that work without calibration</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50761367" tabindex="-1">Show HN: TwerkOS – A WorkOS Clone. Built on Keycloak</a><span class="sep">◆</span></span><span class="ticker-run" aria-hidden="true"><a href="https://news.ycombinator.com/item?id=50735572">Anthropic and OpenAI should release their secret internal models</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50754860" tabindex="-1">I quit big tech to build with AI</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50770970" tabindex="-1">Google Play Integrity locks out alternative operating systems</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50748168" tabindex="-1">How far behind are open-weight models?</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50784883" tabindex="-1">Making open-source models reliable research assistants for mathematicians</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50768834" tabindex="-1">My OpenAI Dot made a discovery without me asking</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50716305" tabindex="-1">Cryptopocalypse</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50717648" tabindex="-1">Michael Caine has died</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50717444" tabindex="-1">Ty 1.0: Fast Python type checker and language server</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50757517" tabindex="-1">Intellectual Debt After Generative AI</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50759957" tabindex="-1">Forms at U.S. banks sending hashed data, including SSNs, to X or Reddit</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50771319" tabindex="-1">California to require businesses to provide customers with human support</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50697631" tabindex="-1">Ask HN: Apple suspended my dev account 69 days ago and no human will respond</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50732864" tabindex="-1">The end of freelance web development</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50760520" tabindex="-1">Google sent me to collections: GCP&#39;s 20-min AI alert fired 10h late ($76K bill)</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50704546" tabindex="-1">Philip Emanuel Weidmann has died</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50762368" tabindex="-1">CleanYourTV: Remove Ads and Bloat from Android TV and Google TV</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50761662" tabindex="-1">Owls in Towels</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50705136" tabindex="-1">CrowdGPT – A Collaboratively Trained AI</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50761388" tabindex="-1">Richest 0.01% of Americans now hold more than in 1929</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50764235" tabindex="-1">Into which trinitarian heresy hath ye fallen?</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50779419" tabindex="-1">The bitter lesson for agent memory</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50730556" tabindex="-1">Nvidia partners with SpaceX to launch datacenters into space</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50747624" tabindex="-1">MiniMax-M4, an open-weight, natively multimodal Mixture-of-Experts model</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50712416" tabindex="-1">Hetzner Inference API</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50699609" tabindex="-1">We Must Pace the Frontier, Part 2</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50713342" tabindex="-1">Goals don&#39;t work. Rely on your values</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50742477" tabindex="-1">A fictional, and simplified, account of an AI-enabled attack</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50746447" tabindex="-1">Bayer&#39;s &#39;Feed a Bee&#39; campaign was used to fight bee protections</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50783316" tabindex="-1">Local models are good enough now</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50699217" tabindex="-1">I built an LLM where Gemini 4 wrote the initial weights as code</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50693649" tabindex="-1">Claude and I found a dwarf planet candidate</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50756729" tabindex="-1">Keeping HTTPS Connections Safe in Chrome</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50712373" tabindex="-1">Bob&#39;s Company</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50750276" tabindex="-1">Post-quantum key exchange in Tailscale v1.106</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50716345" tabindex="-1">Anthropic suspended us in the busiest week of the year</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50778049" tabindex="-1">OpenBridge, a modern standard for industrial UIs</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50722008" tabindex="-1">Snakes can cartwheel, hilarious new slow-motion footage shows</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50729515" tabindex="-1">Objections to &#34;AI&#34;</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50757548" tabindex="-1">Avoiding embarrassment is getting expensive</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50751083" tabindex="-1">NixOS 26.11</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50695539" tabindex="-1">Sudoku&#39;s Hidden Rule</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50698834" tabindex="-1">Roc version 0.1.0, eight years in the making</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50774578" tabindex="-1">Mistral Vibe: The coding agent for chonky codebases</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50740554" tabindex="-1">Joint statement on transition to post-quantum cryptography</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50724017" tabindex="-1">Code-driven AI illustrations are more useful than images from image models</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50748433" tabindex="-1">Laravel for COBOL</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50717029" tabindex="-1">Claude 5-minute prompt cache vs GPT 30-minute cache: the cost of pauses</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50702171" tabindex="-1">A Visual Guide to Agent Harnesses</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50785014" tabindex="-1">Cracking the cryptogram in a Zürich law firm&#39;s window</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50727922" tabindex="-1">The bitter lesson ate your AI factory</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50776982" tabindex="-1">The need for at least a third mobile OS option</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50714812" tabindex="-1">Fake Meta Ads Manager apps passed App Store review; two ran as Apple&#39;s top ad</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50693569" tabindex="-1">Post-quantum encryption adoption</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50770612" tabindex="-1">FreeHand</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50715275" tabindex="-1">Micromorts – visualizing your chances of dying doing everyday activities</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50719485" tabindex="-1">ATProto&#39;s private data protocol is now in beta</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50781297" tabindex="-1">OpenSSH adds support for composite ML-DSA 87 / ECDSA p384</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50699391" tabindex="-1">Uncovering Hidden TCP Throttling in the Linux Kernel</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50780836" tabindex="-1">MAI Transcribe 2.5: The new frontier of speech recognition</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50703799" tabindex="-1">A 5090 has more transistors than existed on the planet in 1972</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50751970" tabindex="-1">Unmodified 748B DeepSeek-v4.1-Flash on one RTX 4090</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50693701" tabindex="-1">Ozempic indirectly boosts fertility, causing surprise pregnancies</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50777628" tabindex="-1">Anthropic is not living up to its ideals</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50706635" tabindex="-1">Writing a paper is no longer a signal</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50745275" tabindex="-1">Workers&#39; share of economic pie has slid to less than 50%</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50720734" tabindex="-1">Bacteria linked to inflammatory bowel disease identified with help from gamers</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50708657" tabindex="-1">Advent of Puzzles – An advent calendar with 25 logic puzzles</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50717723" tabindex="-1">Backblaze sending the names of files on B2 to an ad tracker again</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50706614" tabindex="-1">Usb2shell: Root on Linux from a USB Plug-In</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50716851" tabindex="-1">I randomly started caring about coconut water</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50724381" tabindex="-1">OpenMono: The open-source mono font</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50756365" tabindex="-1">OpenAI Is Struggling to Raise Capital: &#34;Air has come out of the bubble&#34;</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50712143" tabindex="-1">C++ needs to catch up</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50758376" tabindex="-1">How I almost found the eMudhra d=4 Private Key</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50760374" tabindex="-1">Why aren&#39;t we working less?</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50752861" tabindex="-1">macOS 27.3: New &#34;Accessibility&#34; Permission Warning</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50758542" tabindex="-1">An OS with no threads: The Actor Model</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50767789" tabindex="-1">How to find and upgrade SSH and PGP keys using P‑256, ED25519, and Curve25519</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50778105" tabindex="-1">RSS Still Works</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50700582" tabindex="-1">Jensen Huang&#39;s Return Is a Disgrace to the Tech Industry</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50720975" tabindex="-1">GTA 6 and the weaponization of copyright</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50762625" tabindex="-1">Show HN: Weavon, 99.93% Pandoc in 9.3 MB of Rust, 15-50x faster, PDF without TeX</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50762554" tabindex="-1">HN Jobs Trends</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50723511" tabindex="-1">Can we stop with the vulnerability fear, uncertainty and doubt, please</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50747415" tabindex="-1">Adobe Acrobat Pro 2020 perpetual license no longer supported</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50784182" tabindex="-1">OpenAI&#39;s CFO reveals &#34;$3B ad run rate&#34; was annualized off one day</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50736864" tabindex="-1">After a year of tinkering, my factory is finally running smoothly</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50721809" tabindex="-1">The Moat Is Sinking</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50780204" tabindex="-1">Gaia unveils two-billion-star map of our galaxy and beyond</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50709211" tabindex="-1">Red heads are linked to a mutation that makes them resistant to anesthesia (2024)</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50759568" tabindex="-1">Got PQC?</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50693617" tabindex="-1">Self-hosted software development factory</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50710269" tabindex="-1">Clairic and Clairic-flash are now open-weight</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50778976" tabindex="-1">I gave Claude a $100 drone and some instructions</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50716565" tabindex="-1">How Hot Are Mitochondria?</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50704063" tabindex="-1">People must remain in control of the future</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50707904" tabindex="-1">Galactic quasi-polynomial quantum algorithms for integral and module lattices [pdf]</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50753804" tabindex="-1">Jensen Huang’s defiant approach during appearance before Senate committee</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50781892" tabindex="-1">Intel confirms Hyper-Threading flaw in several CPUs</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50724771" tabindex="-1">TinyGo 0.45.0</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50733083" tabindex="-1">Laravel Go</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50740535" tabindex="-1">Agent harnesses need their eBPF</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50701050" tabindex="-1">Georgia Waffle House cuts cooling energy use 40% with new salt-based A/C system</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50723105" tabindex="-1">Finding your ISP router&#39;s credentials</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50719276" tabindex="-1">The Michigan Left is a clever highway fix for cutting left-turn crashes</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50718464" tabindex="-1">Michael Caine has died</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50694304" tabindex="-1">Nvidia reportedly cuts gaming GPU supply by another 20-30% for Q4</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50705804" tabindex="-1">The E-ink Computing Challenge</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50742379" tabindex="-1">Show HN: misa77 – Up to 3x faster decompression than zstd, with better ratios</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50784058" tabindex="-1">Mt. Gox still hasn&#39;t finished paying creditors, 12 years on</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50736151" tabindex="-1">Man hooks up his 1994 Jeep Cherokee to ChatGPT</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50769052" tabindex="-1">Make Me a Million-Bench: a benchmark where AIs build companies in the real world</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50699176" tabindex="-1">AI is now smarter than me</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50764364" tabindex="-1">Rare books destroyed in truck crash, upending Oakland man&#39;s future</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50733624" tabindex="-1">Zig gets improved float parser/formatter</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50706368" tabindex="-1">Show HN: ArchLang – floor plans as code, compiled to SVG/DXF/PDF</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50760716" tabindex="-1">Fears over OpenAI missing revenue targets prompt tech sell-off</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50773516" tabindex="-1">Website where an animated cat generates your password</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50703563" tabindex="-1">DoorDash reduced LLM search costs by 98% without losing accuracy</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50695740" tabindex="-1">Amazon S3 now supports reading parts of multipart uploads in progress</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50777765" tabindex="-1">Cryptography rumors are getting more specific</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50773224" tabindex="-1">Why not rewrite ESLint in Rust?</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50752383" tabindex="-1">Redmond WA Police secretly implemented AI mass surveillance</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50736311" tabindex="-1">Launching S3 Wormhole</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50745210" tabindex="-1">Transferring human thoughts into Qwen</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50769342" tabindex="-1">OpenAI: Smooth four-dimensional Poincaré conjecture disproved [pdf]</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50733552" tabindex="-1">Amber Eye: a Slay the Spire engine approaching top-level play</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50772179" tabindex="-1">My second-hand 5G router came with a Tailscale backdoor named after me</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50770393" tabindex="-1">BetterSPICE is a free SPICE circuit simulator</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50780145" tabindex="-1">Open Music Theory</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50731512" tabindex="-1">B.C. home suspected of hosting North Korean &#39;laptop farm&#39; raided by RCMP</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50764602" tabindex="-1">Our next chapter: Thunderbird Technologies Corporation</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50767519" tabindex="-1">OpenAI&#39;s matrix multiplication paper solved a harder problem in computer science</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50729675" tabindex="-1">GameMaker adopts Godot&#39;s AI policy, hoping to establish consistency</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50776787" tabindex="-1">DKIM was introduced at a unlucky time; or, happy 20 years of CVE-2008-0166</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50785772" tabindex="-1">How fast can you break an elliptic curve?</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50763084" tabindex="-1">The spectrum between coding and vibe coding</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50713581" tabindex="-1">Show HN: A GUI for polishing the text your coding agent writes</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50755200" tabindex="-1">Stanford Lecture: Dr. Don Knuth – Claude and the Art of Computer Programming</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50703573" tabindex="-1">No WiFi on British Airways today: SSL certificate expired</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50732593" tabindex="-1">Fortnite is now available on Linux through Proton</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50745164" tabindex="-1">All software sucks (2007)</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50775540" tabindex="-1">Congress Could Put Encrypted Messaging at Risk in Next Week&#39;s Defense Vote</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50767641" tabindex="-1">Nvidia Delays Quarterly Report Due to Material Weaknesses in Internal Controls</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50770294" tabindex="-1">What broke when I enabled PQC for Git and SSH</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50704595" tabindex="-1">Show HN: Device, a free open-source DAW for Mac, Windows and Linux</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50781605" tabindex="-1">Minisign 2 Is Here</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50724245" tabindex="-1">Repository Is Maintained by the New Official Heretic Community</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50699057" tabindex="-1">AlexNot is a pure-symbolic ARC-AGI-1/2 solver</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50770896" tabindex="-1">NSA, NIST, and post-quantum cryptography (2022)</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50733215" tabindex="-1">AI adoption is an org design problem</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50691994" tabindex="-1">I Fucking Hate Snaps</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50732953" tabindex="-1">Meta Announces IRL App</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50735795" tabindex="-1">Show HN: Open-source guitar practice studio with stem extraction and NAM rigs</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50765700" tabindex="-1">Measuring model capabilities for pacing the frontier</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50769304" tabindex="-1">Tinybrowser: A browser running directly in the browser</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50779630" tabindex="-1">Linux 7.3 on a stock 4 MB Macintosh Plus</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50730306" tabindex="-1">Show HN: Pryzmera – Fast PDF viewer fully rendering on the GPU</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50773964" tabindex="-1">Exercise may increase muscle size primarily by reducing protein breakdown</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50745806" tabindex="-1">Mistral Crash Dynamics, aka Crashtral</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50734761" tabindex="-1">Show HN: Scene.p10node – A handbook of camera angles, shots and film technique</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50721097" tabindex="-1">The cost of a story, and how it’s gone since we removed the paywall</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50701430" tabindex="-1">US public sector cyberdefenders can find vulnerabilities with Mythos in GovCloud</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50773867" tabindex="-1">AI-Driven Scam Economy: Persuasion Knowledge, Consumer Vulnerability Empowerment</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50777858" tabindex="-1">Science fiction for people who hate science fiction</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50746009" tabindex="-1">Show HN: Nixorium – NixOS fleet management, in daily use in my school&#39;s labs</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50765213" tabindex="-1">Rust (game) is being rewritten in C#</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50772881" tabindex="-1">OpenEMR Electronic Health Record Platform Under Siege</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50785118" tabindex="-1">Project Gutenberg stuck offline after vandal turns book pages into link farm</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50773105" tabindex="-1">OpenAI mcpfs: MCP Filesystem Tools</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50693207" tabindex="-1">Show HN: Gully Cricket</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50779417" tabindex="-1">Claude Coke: Would Al agents buy cocaine from the dark web?</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50706875" tabindex="-1">Show HN: Simulating a 1975 dungeon board game to fix its class balance</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50780294" tabindex="-1">Plato&#39;s Key-a rotation and a global scale let an LLM use other&#39;s representations</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50730725" tabindex="-1">Show HN: Warpspec – TLA+ model checking on a GPU, 4,600× faster than TLC</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50785178" tabindex="-1">Using Kindle Paperwhite first gen (5th gen) in 2026</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50744619" tabindex="-1">Show HN: HyScribe – A drop-in replacement for WordPress, written in Rust</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50777899" tabindex="-1">I&#39;m archiving the GTK bindings</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50785466" tabindex="-1">Mid-conversation system instructions in the Gemini API</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50772972" tabindex="-1">Show HN: Post-quantum secure boot for the ESP32 and Pico 2</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50715415" tabindex="-1">Show HN: GoModel – an open-source AI gateway – LiteLLM alternative</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50693390" tabindex="-1">Show HN: A 300k-line Zig desktop environment with its own compositor,GUI toolkit</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50727375" tabindex="-1">Show HN: Code like a Viking (Hávamál programming language)</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50741720" tabindex="-1">Show HN: Custom X64-86 Operating System Written from Scratch</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50740889" tabindex="-1">Show HN: Self-hosted Docker image registry. One container, two simple accounts</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50701857" tabindex="-1">Show HN: ZAR – A new archive format with history, deduplication, encryption</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50749041" tabindex="-1">Show HN: ArkType 3.0 – Set-theoretic precompiled TS validator</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50699112" tabindex="-1">Show HN: Web app to practice piano from a MIDI file</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50765469" tabindex="-1">Show HN: Plastic disk force chain simulator</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50699367" tabindex="-1">Show HN: Symphony – sandboxed coding agents you manage like tickets</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50766754" tabindex="-1">Show HN: AI tools that run in browser via WebGPU with no uploads</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50778122" tabindex="-1">Show HN: D20 Bench – Code-Graded Benchmark for LLMs as 5E Game Masters</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50784033" tabindex="-1">Show HN: Rootbar – A bar above the macOS Dock that sorts windows by project</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50785564" tabindex="-1">Show HN: Opsh – A terminal AI assistant for Linux servers over SSH</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50776426" tabindex="-1">Show HN: Ibex a C++ engine for Polars and standalone DSL</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50763534" tabindex="-1">Show HN: My little VHS digitization project that turned into a family archive</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50771404" tabindex="-1">Show HN: GitVolt 2.0, rewritten using GPUI for massive performance improvements</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50733032" tabindex="-1">Show HN: Pump Up – Build agentic workflows to grow your startup</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50783719" tabindex="-1">Show HN: TinyDVD shrinks DVDs by 75% while preserving menus and special features</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50724857" tabindex="-1">Show HN: Open-Source Tour of Python</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50760200" tabindex="-1">Show HN: Turaen / Local-first AI coding workspace for Windows</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50767278" tabindex="-1">Show HN: Dex by SuperDurable – Lightweight Durable Execution Zero Dependencies</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50729419" tabindex="-1">Show HN: Sovrain, single sign on where each company is one file</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50764740" tabindex="-1">Show HN: Pushq – MIT-licensed, self-hostable alternative to BullMQ, GCP Task</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50762807" tabindex="-1">Show HN: Tacit, silent speech headphones that work without calibration</a><span class="sep">◆</span><a href="https://news.ycombinator.com/item?id=50761367" tabindex="-1">Show HN: TwerkOS – A WorkOS Clone. Built on Keycloak</a><span class="sep">◆</span></span>
+    </div>
+  </div>
+</div>
+
+
+<footer>Generated 2026-12-07 09:44 with gpt-4.1-mini · voice: coral · top 30 stories/day + 5 Show HN/day from the HN Algolia API.</footer>
+</div>
+
+
+<script>
+(() => {
+  const segs = JSON.parse(document.getElementById('bc-seg').textContent);
+  const kinds = {"launches": "Launches", "open": "Headlines", "rapid": "Quick hits", "signoff": "Sign-off", "story": "Top story", "toolbox": "On the radar", "wrap": "The week in one line"};
+  const $ = id => document.getElementById(id);
+  const audio = $('audio'), player = $('player'), fill = $('fill'), track = $('track'), stage = $('stage');
+  const slides = [...stage.querySelectorAll('.slide')], chs = [...stage.querySelectorAll('.ch b')];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fmt = t => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
+  const dur = () => audio.duration || segs[segs.length - 1].end;
+  const store = (k, v) => { try { return v === undefined ? localStorage.getItem(k) : localStorage.setItem(k, v); } catch { return null; } };
+  let cur = -1, cap = '';
+
+  // Subtitles: split each segment into sentences, timed by their share of the segment's characters.
+  segs.forEach(s => {
+    const parts = s.text.match(/[^.!?]+[.!?]+["'”’]*\s*|[^.!?]+$/g) || [s.text];
+    const total = parts.reduce((n, p) => n + p.length, 0);
+    let t = s.start;
+    s.lines = parts.map(p => { const l = { at: t, text: p.trim() }; t += (s.end - s.start) * p.length / total; return l; });
+  });
+
+  audio.addEventListener('error', () => {
+    player.hidden = true; $('watch-btn').hidden = true; $('onair') && ($('onair').hidden = true);
+    stage.hidden = true; document.body.classList.remove('staged');  // no audio → plain boxes page
+  });
+
+  function segAt(t) {
+    for (let i = segs.length - 1; i >= 0; i--) if (t >= segs[i].start) return i;
+    return 0;
+  }
+  function inView(el) {
+    const r = el.getBoundingClientRect(), top = player.getBoundingClientRect().bottom;
+    return r.top >= top && r.bottom <= innerHeight - 48;
+  }
+  function setSeg(i) {
+    if (i === cur) return;
+    cur = i;
+    const s = segs[i];
+    $('now-kind').textContent = $('l3-kind').textContent = kinds[s.kind] || s.kind;
+    $('now-title').textContent = $('l3-title').textContent = s.title;
+    slides.forEach((el, j) => { el.classList.toggle('cur', j === i); el.classList.toggle('past', j < i); el.setAttribute('aria-hidden', j !== i); });
+    document.querySelectorAll('.box.on-air').forEach(b => b.classList.remove('on-air'));
+    document.querySelectorAll('.transcript li.cur').forEach(li => li.classList.remove('cur'));
+    document.querySelector(`.transcript li[data-seg="${i}"]`)?.classList.add('cur');
+    const box = s.box_id >= 0 && document.querySelector(`.box[data-box-id="${s.box_id}"]`);
+    if (box) {
+      box.classList.add('on-air');
+      if (stage.hidden && !audio.paused && !inView(box)) box.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+    }
+  }
+  function seek(t, play = true) {
+    audio.currentTime = t; setSeg(segAt(t + 0.01)); tick();
+    if (play) audio.play();
+  }
+  function tick() {
+    const t = audio.currentTime;
+    fill.style.width = (100 * t / dur()) + '%';
+    $('t-cur').textContent = fmt(t);
+    $('st-time').textContent = `${fmt(t)} / ${fmt(dur())}`;
+    setSeg(segAt(t));
+    chs.forEach((b, j) => {
+      const s = segs[j];
+      b.style.width = (j < cur ? 100 : j > cur ? 0 : Math.min(100, 100 * (t - s.start) / (s.end - s.start))) + '%';
+    });
+    const lines = segs[cur].lines, line = [...lines].reverse().find(l => t >= l.at) || lines[0];
+    const text = audio.paused && t === 0 ? '' : line.text;
+    if (text !== cap) { cap = text; $('caption').textContent = text; $('caption').classList.toggle('empty', !text); }
+  }
+
+  audio.addEventListener('timeupdate', tick);
+  audio.addEventListener('loadedmetadata', () => { $('t-dur').textContent = fmt(audio.duration); tick(); });
+  const sync = () => {
+    const playing = !audio.paused;
+    document.querySelectorAll('.ico-play').forEach(i => i.hidden = playing);
+    document.querySelectorAll('.ico-pause').forEach(i => i.hidden = !playing);
+    for (const b of [$('play'), $('st-play')]) b.setAttribute('aria-label', playing ? 'Pause bulletin' : 'Play bulletin');
+    document.body.classList.toggle('playing', playing);
+    $('onair-label').textContent = playing ? 'ON AIR' : (audio.currentTime > 0 ? 'PAUSED' : 'ON AIR');
+  };
+  const toggle = () => audio.paused ? audio.play() : audio.pause();
+  audio.addEventListener('play', sync); audio.addEventListener('pause', sync);
+  audio.addEventListener('ended', () => {
+    document.querySelectorAll('.box.on-air').forEach(b => b.classList.remove('on-air'));
+    setSeg(segs.length - 1);
+  });
+
+  $('play').addEventListener('click', toggle);
+  $('st-play').addEventListener('click', toggle);
+  const speeds = [1, 1.25, 1.5];
+  $('speed').addEventListener('click', e => {
+    audio.playbackRate = speeds[(speeds.indexOf(audio.playbackRate) + 1) % speeds.length];
+    e.currentTarget.textContent = audio.playbackRate + '×';
+  });
+  track.addEventListener('click', e => {
+    const r = track.getBoundingClientRect();
+    seek(Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * dur(), !audio.paused);
+  });
+  track.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') seek(Math.min(dur(), audio.currentTime + 10), !audio.paused);
+    if (e.key === 'ArrowLeft') seek(Math.max(0, audio.currentTime - 10), !audio.paused);
+  });
+  document.querySelectorAll('.box.seekable').forEach(box => box.addEventListener('click', e => {
+    if (e.target.closest('a, summary, details ul')) return;
+    const i = segs.findIndex(s => s.box_id === +box.dataset.boxId);
+    if (i >= 0) seek(segs[i].start);
+  }));
+  document.querySelectorAll('.transcript .ts').forEach(b => b.addEventListener('click', () => seek(+b.dataset.t)));
+
+  // ---- Presentation mode ----
+  const next = () => cur < segs.length - 1 && seek(segs[cur + 1].start, !audio.paused);
+  const prev = () => seek(audio.currentTime - segs[cur].start > 2 || cur === 0 ? segs[cur].start : segs[cur - 1].start, !audio.paused);
+  function openStage() {
+    stage.hidden = false; document.body.classList.add('staged');
+    if (cur < 0) setSeg(0);
+    tick(); $('st-play').focus();
+    if (audio.paused && audio.currentTime < 1) audio.play();
+    history.replaceState(null, '', location.pathname + location.search);
+  }
+  function closeStage() {
+    if (document.fullscreenElement) document.exitFullscreen();
+    stage.hidden = true; document.body.classList.remove('staged');
+    history.replaceState(null, '', '#boxes');  // reload stays on the boxes
+    $('watch-btn').focus();
+  }
+  const setCC = on => { stage.classList.toggle('no-cc', !on); $('st-cc').setAttribute('aria-pressed', on); store('hnw-cc', on ? '1' : '0'); };
+  setCC(store('hnw-cc') !== '0');
+
+  $('watch-btn').addEventListener('click', openStage);
+  $('st-close').addEventListener('click', closeStage);
+  $('st-next').addEventListener('click', next);
+  $('st-prev').addEventListener('click', prev);
+  $('st-cc').addEventListener('click', () => setCC(stage.classList.contains('no-cc')));
+  $('st-replay').addEventListener('click', () => seek(0));
+  $('st-start').addEventListener('click', () => seek(0));
+  $('st-skip').addEventListener('click', () => $('st-browse').click());
+  $('st-browse').addEventListener('click', () => { audio.pause(); closeStage(); document.querySelector('.sec')?.scrollIntoView(); });
+  stage.querySelectorAll('.ch').forEach(c => c.addEventListener('click', () => seek(segs[+c.dataset.i].start)));
+  const canFull = !!stage.requestFullscreen;
+  $('st-full').hidden = !canFull;
+  const full = () => document.fullscreenElement ? document.exitFullscreen() : stage.requestFullscreen();
+  $('st-full').addEventListener('click', full);
+  // Tap/click on the slide itself toggles play, like a video.
+  stage.querySelector('.slides').addEventListener('click', e => { if (!e.target.closest('a, button')) toggle(); });
+
+  document.addEventListener('keydown', e => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (!stage.hidden) {
+      const k = e.key;
+      if (k === 'Escape') { e.preventDefault(); return closeStage(); }
+      if (k === 'ArrowRight') { e.preventDefault(); return next(); }
+      if (k === 'ArrowLeft') { e.preventDefault(); return prev(); }
+      if (k === 'f' && canFull) return full();
+      if (k === 'c') return setCC(stage.classList.contains('no-cc'));
+      if (k === 'Tab') {  // keep focus inside the dialog
+        const f = [...stage.querySelectorAll('button:not([hidden]), a')].filter(x => x.offsetParent);
+        if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+        else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+      }
+    }
+    if (e.code === 'Space' && !e.target.closest('input, textarea, button, a, [contenteditable]')) {
+      e.preventDefault(); toggle();
+    }
+  });
+  // Slides are the default view; #boxes (set when you close them) opens the box page instead.
+  if (location.hash === '#boxes') { stage.hidden = true; document.body.classList.remove('staged'); }
+  else { setSeg(0); tick(); }
+})();
+</script>
+
+</body>
+</html>
