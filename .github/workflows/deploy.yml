@@ -1,0 +1,47 @@
+name: deploy-site
+
+# Publishes site/ (+ the last 12 weeks' audio from Releases) to GitHub Pages.
+# Started by weekly-digest after it commits a new page, by any push that changes site/, or by hand.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["site/**"]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Fetch the last 12 weeks of audio for the site
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p site/audio
+          for tag in $(gh release list --limit 12 --json tagName -q '.[].tagName'); do
+            gh release download "$tag" -p '*.mp3' -D site/audio --skip-existing
+          done
+          ls -la site/audio
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+      - id: deploy
+        uses: actions/deploy-pages@v4

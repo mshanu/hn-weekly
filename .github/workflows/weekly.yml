@@ -11,8 +11,7 @@ on:
 
 permissions:
   contents: write
-  pages: write
-  id-token: write
+  actions: write     # to start the deploy workflow once the new page is committed
 
 concurrency:
   group: weekly-digest
@@ -22,9 +21,6 @@ jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
     env:
       TZ: Asia/Kolkata
       OUTPUT_DIR: site
@@ -43,6 +39,7 @@ jobs:
           uv run python -m hn_weekly $ARGS
 
       - name: Commit new page
+        id: commit
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -52,6 +49,7 @@ jobs:
           else
             git commit -m "digest: $(git diff --cached --name-only | grep -o "[0-9]*-W[0-9]*" | head -1)"
             git push
+            echo "new=true" >> "$GITHUB_OUTPUT"
           fi
 
       # Audio lives in GitHub Releases (free, outside git history), not in the repo.
@@ -66,21 +64,11 @@ jobs:
               gh release create "digest-$w" "$f" --title "HN Weekly $w" --notes "2-minute audio bulletin for $w."
           done
 
-      - name: Fetch the last 12 weeks of audio for the site
+      # Deploy from a separate run so Pages gets the commit that contains the new page. Pages identifies a
+      # deployment by the run's starting commit; deploying here reused an already-deployed one and was ignored.
+      # (Pushes made with GITHUB_TOKEN don't trigger workflows, but workflow_dispatch does.)
+      - name: Deploy the site
+        if: steps.commit.outputs.new == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
-        run: |
-          mkdir -p site/audio
-          for tag in $(gh release list --limit 12 --json tagName -q '.[].tagName'); do
-            gh release download "$tag" -p '*.mp3' -D site/audio --skip-existing
-          done
-          ls -la site/audio
-
-      - uses: actions/configure-pages@v5
-
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: site
-
-      - id: deploy
-        uses: actions/deploy-pages@v4
+        run: gh workflow run deploy.yml --ref main

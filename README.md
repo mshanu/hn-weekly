@@ -17,7 +17,10 @@ GitHub Actions (Mon 02:30 UTC = 08:00 IST)
        6. script    ~235-word anchor script (top 3, 4 quick hits, on the radar: tech HN discussed + links, week in one line)
        7. audio     OpenAI TTS per segment (voice: coral) → one ~2-minute MP3 + exact segment timings
        render       site/<week>.html (player highlights the box being read) + site/index.html
-  └─ commit site/*.html · publish MP3 as release digest-<week> · deploy site/ (+ last 12 weeks' audio) to Pages
+  └─ commit site/*.html · publish MP3 as release digest-<week> · start deploy-site
+
+deploy-site (after a new page, on any push to site/, or by hand)
+  └─ deploy site/ (+ last 12 weeks' audio) to Pages, from the commit that contains the page
 ```
 
 The stage JSON is written to `DATA_DIR`. In CI that is a temporary folder that is thrown away
